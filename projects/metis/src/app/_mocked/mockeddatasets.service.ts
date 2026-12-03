@@ -14,7 +14,7 @@ export const mockDataset: Dataset = {
   datasetId: '1',
   datasetName: 'mockedName',
   description: 'mockedDescription',
-  ecloudDatasetId: '1',
+  engineDatasetId: '1',
   id: '1',
   intermediateProvider: 'mockedIntermediateProvider',
   language: { enum: 'FR', name: 'French' },

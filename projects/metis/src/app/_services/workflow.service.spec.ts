@@ -133,7 +133,7 @@ describe('WorkflowService', () => {
         expect(res).toEqual([false]);
       });
     expectRequest('GET', '/orchestrator/proxies/normalization/task/54353534/report/exists').flush({
-      existsExternalTaskReport: false
+      existsEngineTaskReport: false
     });
 
     sub.unsubscribe();
@@ -176,7 +176,7 @@ describe('WorkflowService', () => {
       done();
     }
 
-    const noReport = { existsExternalTaskReport: false } as ReportAvailability;
+    const noReport = { existsEngineTaskReport: false } as ReportAvailability;
     const withReport = mockReportAvailability;
 
     getReportAvailability(withReport, true, () => {
@@ -452,7 +452,7 @@ describe('WorkflowService', () => {
     );
     expect(execution.metisPlugins[0].hasReport).toBe(true);
 
-    execution.metisPlugins[0].externalTaskId = undefined;
+    execution.metisPlugins[0].engineTaskId = undefined;
     service.getReportsForExecution(execution);
     expect(execution.metisPlugins[0].hasReport).toBe(true);
   });

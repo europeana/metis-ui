@@ -127,12 +127,17 @@ export class WorkflowService {
   */
   getReport(taskId: string, topologyName: TopologyName): Observable<Report> {
     const url = `${apiSettings.apiHostCore}/orchestrator/proxies/${topologyName}/task/${taskId}/report?idsPerError=100`;
-    return this.http.get<Report>(url);
+
+    //return this.http.get<Report>(url);
+
+    const res = this.http.get<Report>(url);
+    console.log(res);
+    return res;
   }
 
   requestHasError(taskId: string, topologyName: TopologyName): Observable<boolean> {
     return this.getReportAvailable(taskId, topologyName).pipe(
-      map((res) => res.existsExternalTaskReport)
+      map((res) => res.existsEngineTaskReport)
     );
   }
 
@@ -337,14 +342,11 @@ export class WorkflowService {
 
   getReportsForExecution(workflowExecution: WorkflowExecution): void {
     workflowExecution.metisPlugins.forEach((pluginExecution) => {
-      const { externalTaskId, topologyName } = pluginExecution;
+      const { engineTaskId, topologyName } = pluginExecution;
 
-      if (externalTaskId && topologyName) {
-        this.getCachedHasErrors(externalTaskId, topologyName, isPluginCompleted(pluginExecution))
-          .pipe(
-            // take(1) ensures immediate completion per poll iteration
-            take(1)
-          )
+      if (engineTaskId && topologyName) {
+        this.getCachedHasErrors(engineTaskId, topologyName, isPluginCompleted(pluginExecution))
+          .pipe(take(1))
           .subscribe((hasErrors) => {
             pluginExecution.hasReport = hasErrors;
           });

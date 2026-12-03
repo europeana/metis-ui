@@ -118,6 +118,8 @@ export class ExecutionsDataGridComponent {
    */
   openFailReport(topology?: TopologyName, taskId?: string, errorMsg?: string): void {
     const pluginType: PluginType = this.plugin().pluginType;
+
+    console.log('open fail report with ' + errorMsg);
     this.setReportMsg.emit({
       pluginType,
       topology,

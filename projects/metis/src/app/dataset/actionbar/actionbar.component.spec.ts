@@ -79,7 +79,7 @@ describe('ActionbarComponent', () => {
         {
           pluginStatus: 'FINISHED',
           pluginType: 'VALIDATION',
-          externalTaskId: 'task-456',
+          engineTaskId: 'task-456',
           topologyName: 'validation-topology',
           executionProgress: {
             failRecords: 2,
@@ -148,7 +148,7 @@ describe('ActionbarComponent', () => {
         {
           pluginStatus: 'FAILED',
           pluginType: 'VALIDATION',
-          externalTaskId: 'task-456',
+          engineTaskId: 'task-456',
           topologyName: 'validation-topology',
           hasReport: true,
           executionProgress: {

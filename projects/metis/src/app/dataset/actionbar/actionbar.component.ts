@@ -65,7 +65,8 @@ export class ActionbarComponent implements OnChanges {
   totalProcessed = 0;
   currentStatus?: string;
   currentPluginName?: string;
-  currentExternalTaskId?: string;
+  currentEngineTaskId?: string;
+  currentEngineBatchId?: string;
   currentTopology?: TopologyName;
   isCompleted?: boolean;
   contentCopied = false;
@@ -97,7 +98,9 @@ export class ActionbarComponent implements OnChanges {
     this.isCancelling.set(value.cancelling);
     this.isCompleted = isWorkflowCompleted(value);
     this.currentPluginName = this.currentPlugin.pluginType ?? '-';
-    this.currentExternalTaskId = this.currentPlugin.externalTaskId;
+    this.currentEngineTaskId = this.currentPlugin.engineTaskId;
+    this.currentEngineBatchId = this.currentPlugin.engineBatchId;
+
     this.currentTopology = this.currentPlugin.topologyName;
     const { executionProgress } = this.currentPlugin;
 

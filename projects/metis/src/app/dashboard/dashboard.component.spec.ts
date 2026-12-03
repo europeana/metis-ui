@@ -86,12 +86,12 @@ describe('DashboardComponent', () => {
       const showingId = 'xx5';
 
       component.showPluginLog = {
-        externalTaskId: showingId
+        engineTaskId: showingId
       } as unknown as PluginExecution;
 
       const updatedPlugin = {
         id: 'pass',
-        externalTaskId: showingId
+        engineTaskId: showingId
       } as unknown as PluginExecution;
 
       component.checkUpdateLog([
@@ -99,7 +99,7 @@ describe('DashboardComponent', () => {
           metisPlugins: [
             {
               id: 'fail',
-              externalTaskId: 'no-match',
+              engineTaskId: 'no-match',
               pluginStatus: PluginStatus.FINISHED
             },
             updatedPlugin

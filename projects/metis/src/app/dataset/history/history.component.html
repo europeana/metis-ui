@@ -9,7 +9,7 @@
   @for (wpe of allExecutions(); track wpe.id) {
     <div
       class="head-text-wrapper"
-      (dblclick)="copyInformation('execution', wpe.id, wpe.ecloudDatasetId ?? '')"
+      (dblclick)="copyInformation('execution', wpe.id, wpe.engineDatasetId ?? '')"
       title="{{ 'doubleClickToCopy' | translate }}"
     >
       <span class="head-text workflow">

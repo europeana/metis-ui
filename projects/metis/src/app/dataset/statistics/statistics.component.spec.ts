@@ -74,7 +74,7 @@ describe('StatisticsComponent', () => {
             metisPlugins: [
               {
                 pluginType: 'VALIDATION_EXTERNAL',
-                externalTaskId: 'abc'
+                engineTaskId: 'abc'
               }
             ]
           }

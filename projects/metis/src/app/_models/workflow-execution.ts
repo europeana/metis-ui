@@ -147,7 +147,8 @@ export interface PluginExecutionBasic {
   startedDate?: string;
   updatedDate?: string;
   finishedDate?: string;
-  externalTaskId?: string;
+  engineTaskId?: string;
+  engineBatchId?: string;
   failMessage?: string;
 }
 
@@ -208,7 +209,7 @@ export interface WorkflowExecution {
   id: string;
   datasetId: string;
   isIncremental: boolean;
-  ecloudDatasetId?: string;
+  engineDatasetId?: string;
   workflowPriority?: number;
   workflowStatus: WorkflowStatus;
   cancelling?: boolean;

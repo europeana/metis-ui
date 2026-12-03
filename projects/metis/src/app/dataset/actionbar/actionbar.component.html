@@ -5,7 +5,7 @@
       <strong
         class="uppercase tooltip"
         title="{{ 'doubleClickToCopy' | translate }}"
-        (dblclick)="copyInformation('plugin', currentExternalTaskId || '', currentPlugin!.id)"
+        (dblclick)="copyInformation('plugin', currentEngineTaskId || '', currentPlugin!.id)"
         >{{ currentPluginName! | renameWorkflow }}</strong
       >
       @switch (currentStatus) {
@@ -108,12 +108,12 @@
             >
           </li>
         }
-        @if (hasReport && currentExternalTaskId && currentTopology) {
+        @if (hasReport && currentEngineTaskId && currentTopology) {
           <li class="nav-ctrl">
             <a
               class="nav-btn report-btn svg-icon-report tooltip"
               title="{{ 'report' | translate }}"
-              (click)="openFailReport(currentTopology, currentExternalTaskId)"
+              (click)="openFailReport(currentTopology, currentEngineTaskId)"
               ><span>{{ 'report' | translate }}</span></a
             >
           </li>

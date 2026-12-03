@@ -7,9 +7,9 @@
 export function copyExecutionAndTaskId(type: string, id1: string, id2: string): void {
   let copyValue = '';
   if (type === 'plugin') {
-    copyValue = `externalTaskId: ${id1}, id: ${id2}`;
+    copyValue = `engineTaskId: ${id1}, id: ${id2}`;
   } else {
-    copyValue = `id: ${id1}, ecloudDatasetId: ${id2}`;
+    copyValue = `id: ${id1}, engineDatasetId: ${id2}`;
   }
   navigator.clipboard.writeText(copyValue);
 }
