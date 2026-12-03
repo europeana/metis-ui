@@ -69,7 +69,6 @@ export class ActionbarComponent implements OnChanges {
   currentEngineBatchId?: string;
   currentTopology?: TopologyName;
   isCompleted?: boolean;
-  contentCopied = false;
 
   checkCanCancelWorkflow = computed(() => {
     if (this.isCompleted) {
@@ -152,13 +151,15 @@ export class ActionbarComponent implements OnChanges {
   /** openFailReport
   /* open the fail report
   */
-  openFailReport(topology?: TopologyName, taskId?: string, errorMsg?: string): void {
+  openFailReport(): void {
     const currentExecution = this.lastExecutionData();
+    const currentTopology = this.currentTopology;
+    const currentEngineTaskId = this.currentEngineTaskId;
+
     this.setReportMsg.emit({
       pluginType: this.currentPlugin?.pluginType,
-      topology,
-      taskId,
-      message: errorMsg,
+      topology: currentTopology,
+      taskId: currentEngineTaskId,
       workflowExecutionId: currentExecution?.id
     });
   }
@@ -168,6 +169,5 @@ export class ActionbarComponent implements OnChanges {
   */
   copyInformation(type: string, id1: string, id2: string): void {
     copyExecutionAndTaskId(type, id1, id2);
-    this.contentCopied = true;
   }
 }

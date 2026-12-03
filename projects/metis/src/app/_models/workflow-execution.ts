@@ -210,6 +210,7 @@ export interface WorkflowExecution {
   datasetId: string;
   isIncremental: boolean;
   engineDatasetId?: string;
+  engineBatchId?: string;
   workflowPriority?: number;
   workflowStatus: WorkflowStatus;
   cancelling?: boolean;

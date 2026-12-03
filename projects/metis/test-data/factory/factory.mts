@@ -157,7 +157,7 @@ function runWorkflow(workflow: WorkflowX, executionId: string): WorkflowExecutio
     isIncremental: wConf.successDepublishRecords ? true : false,
     workflowStatus: WorkflowStatus.INQUEUE,
     engineDatasetId: 'engine-dataset-id',
-
+    engineBatchId: 'engine-batch-id',
     workflowPriority: 0,
     cancelling: false,
 

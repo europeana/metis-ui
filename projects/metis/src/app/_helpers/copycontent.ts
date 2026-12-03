@@ -3,13 +3,14 @@
 /* @param {string} type - execution or plugin
 /* @param {string} id1 - an id, depending on type
 /* @param {string} id2 - an id, depending on type
+/* @param {string} id2 - an id, depending on type
 */
-export function copyExecutionAndTaskId(type: string, id1: string, id2: string): void {
+export function copyExecutionAndTaskId(type: string, id1: string, id2: string, id3 = ''): void {
   let copyValue = '';
   if (type === 'plugin') {
     copyValue = `engineTaskId: ${id1}, id: ${id2}`;
   } else {
-    copyValue = `id: ${id1}, engineDatasetId: ${id2}`;
+    copyValue = `id: ${id1}, engineDatasetId: ${id2}${id3 ? `, engineBatchId: ${id3}` : ''}`;
   }
   navigator.clipboard.writeText(copyValue);
 }

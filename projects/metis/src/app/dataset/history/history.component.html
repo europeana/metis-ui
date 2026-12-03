@@ -1,15 +1,18 @@
 <ng-template #empty_date><span class="date-and-time"></span></ng-template>
 
-<app-notification
-  [notification]="notification()"
-  (closed)="manualNotification.set(undefined)"
-></app-notification>
-
 <div class="table-grid history">
+  <div class="copied-notification-wrapper">
+    <app-notification
+      [notification]="notification()"
+      (closed)="manualNotification.set(undefined)"
+    ></app-notification>
+  </div>
   @for (wpe of allExecutions(); track wpe.id) {
     <div
       class="head-text-wrapper"
-      (dblclick)="copyInformation('execution', wpe.id, wpe.engineDatasetId ?? '')"
+      (dblclick)="
+        copyInformation('execution', wpe.id, wpe.engineDatasetId ?? '', wpe.engineBatchId ?? '')
+      "
       title="{{ 'doubleClickToCopy' | translate }}"
     >
       <span class="head-text workflow">

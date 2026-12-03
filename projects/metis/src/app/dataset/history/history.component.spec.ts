@@ -109,9 +109,8 @@ describe('HistoryComponent', () => {
 
     it('should copy the information', () => {
       const clipboardSpy = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
-      component.copyInformation('X', '1', '2');
-      expect(component.contentCopied()).toBe(true);
-      expect(clipboardSpy).toHaveBeenCalledWith('id: 1, engineDatasetId: 2');
+      component.copyInformation('X', '1', '2', '3');
+      expect(clipboardSpy).toHaveBeenCalledWith('id: 1, engineDatasetId: 2, engineBatchId: 3');
     });
 
     it('should update the last execution data tracking metrics when it changes', async () => {
