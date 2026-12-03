@@ -326,6 +326,7 @@ export const mockWorkflowExecutionResults: Results<WorkflowExecution> = {
           updatedDate: novemberFifth,
           pluginStatus: PluginStatus.INQUEUE,
           engineTaskId: '123',
+          engineBatchId: '1',
           topologyName: 'normalization',
           executionProgress: {
             failRecords: 0,
@@ -355,6 +356,7 @@ export const mockWorkflowExecutionResults: Results<WorkflowExecution> = {
           updatedDate: novemberFifth,
           pluginStatus: PluginStatus.RUNNING,
           engineTaskId: '123',
+          engineBatchId: '1',
           topologyName: 'normalization',
           executionProgress: {
             failRecords: 0,
@@ -384,6 +386,7 @@ export const mockWorkflowExecutionResults: Results<WorkflowExecution> = {
           updatedDate: novemberFifth,
           pluginStatus: PluginStatus.FAILED,
           engineTaskId: '123',
+          engineBatchId: '1',
           topologyName: 'normalization',
           executionProgress: {
             failRecords: 0,
@@ -413,6 +416,7 @@ export const mockWorkflowExecutionResults: Results<WorkflowExecution> = {
           updatedDate: novemberFifth,
           pluginStatus: PluginStatus.CANCELLED,
           engineTaskId: '123',
+          engineBatchId: '1',
           topologyName: 'normalization',
           executionProgress: {
             failRecords: 0,
@@ -442,6 +446,7 @@ export const mockWorkflowExecutionResults: Results<WorkflowExecution> = {
           updatedDate: novemberFifth,
           pluginStatus: PluginStatus.FINISHED,
           engineTaskId: '123',
+          engineBatchId: '1',
           topologyName: 'normalization',
           executionProgress: {
             failRecords: 0,

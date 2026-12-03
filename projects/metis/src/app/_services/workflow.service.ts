@@ -127,12 +127,7 @@ export class WorkflowService {
   */
   getReport(taskId: string, topologyName: TopologyName): Observable<Report> {
     const url = `${apiSettings.apiHostCore}/orchestrator/proxies/${topologyName}/task/${taskId}/report?idsPerError=100`;
-
-    //return this.http.get<Report>(url);
-
-    const res = this.http.get<Report>(url);
-    console.log(res);
-    return res;
+    return this.http.get<Report>(url);
   }
 
   requestHasError(taskId: string, topologyName: TopologyName): Observable<boolean> {
