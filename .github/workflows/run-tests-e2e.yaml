@@ -18,7 +18,7 @@ jobs:
       - name: Run Cypress Tests
         id: execute
         run: |
-          (npm run start:ci-data-metis) & (sleep 10 && npm run cypress:ci-any --project=metis)
+          npm run test:e2e-metis
       - name: close test-data server
         if: success() || failure()
         run: |
