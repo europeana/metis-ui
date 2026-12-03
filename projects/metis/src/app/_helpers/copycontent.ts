@@ -10,7 +10,10 @@ export function copyExecutionAndTaskId(type: string, id1: string, id2: string, i
   if (type === 'plugin') {
     copyValue = `engineTaskId: ${id1}, id: ${id2}`;
   } else {
-    copyValue = `id: ${id1}, engineDatasetId: ${id2}${id3 ? `, engineBatchId: ${id3}` : ''}`;
+    copyValue = `id: ${id1}, engineDatasetId: ${id2}`;
+    if (id3) {
+      copyValue += `, engineBatchId: ${id3}`;
+    }
   }
   navigator.clipboard.writeText(copyValue);
 }
