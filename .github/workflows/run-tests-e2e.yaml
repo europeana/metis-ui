@@ -47,6 +47,6 @@ jobs:
           && sleep 10) & (npm run test:accessibility-metis)
 
       - name: close test-data server
-        if: success() || failure()
+        if: always()
         run: |
-          fuser -k 3000/tcp
+          fuser -k 3000/tcp || true
