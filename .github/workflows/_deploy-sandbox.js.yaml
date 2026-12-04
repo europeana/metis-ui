@@ -45,6 +45,8 @@ jobs:
     if: ${{ github.event.inputs.run_build == 'true' }}
     name: 'tests'
     uses: ./.github/workflows/run-tests.yaml
+    with:
+      tag_name: ${{ github.event.inputs.tag_name }}
     secrets: inherit
 
   run-sonar:

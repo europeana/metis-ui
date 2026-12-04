@@ -1,6 +1,10 @@
 name: '- helper (unit testing)'
 on: workflow_call
-
+inputs:
+  tag_name:
+    type: string
+    required: false
+    default: ''
 jobs:
   unit:
     runs-on: ubuntu-latest
