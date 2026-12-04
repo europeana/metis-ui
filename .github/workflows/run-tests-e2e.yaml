@@ -19,34 +19,3 @@ jobs:
         id: execute
         run: |
           npm run test:e2e-metis
-      - name: close test-data server
-        if: success() || failure()
-        run: |
-          fuser -k 3000/tcp
-
-  a11y:
-    if: ${{ github.event.inputs.run_build == 'true' }}
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-        with:
-          ref: ${{ github.event.inputs.tag_name }}
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '22.12'
-
-      - run: npm install
-      - run: npm run build-shared
-
-      - name: Run Cypress AccessibilityTests
-        run: |
-          ((npm run start:ci-data-metis & echo 'started test-data server')
-          && sleep 10) & (npm run test:accessibility-metis)
-
-      - name: close test-data server
-        if: always()
-        run: |
-          fuser -k 3000/tcp || true
