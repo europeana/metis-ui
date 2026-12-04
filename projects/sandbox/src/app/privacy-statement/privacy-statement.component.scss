@@ -35,6 +35,11 @@ ol {
   }
 }
 
+strong {
+  display: inline-block;
+}
+
+p + strong,
 p + p {
   margin-top: 0.75em;
 }
