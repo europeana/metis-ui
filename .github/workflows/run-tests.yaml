@@ -1,16 +1,20 @@
 name: '- helper (unit testing)'
-on: workflow_call
-inputs:
-  tag_name:
-    type: string
-    required: false
-    default: ''
+on:
+  workflow_call:
+    inputs:
+      tag_name:
+        type: string
+        required: false
+        default: ''
+
 jobs:
   unit:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag_name || github.ref }}
 
       - uses: actions/setup-node@v5
         with:
