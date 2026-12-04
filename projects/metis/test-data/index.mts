@@ -396,8 +396,8 @@ new (class extends TestDataServer {
         return true;
       } else {
         let result = Array.from(this.depublicationInfoCache);
-        let searchQuery = params.get('searchQuery');
-        let sortFieldRaw = params.get('sortField');
+        const searchQuery = params.get('searchQuery');
+        const sortFieldRaw = params.get('sortField');
 
         if (result.length > 0 && searchQuery) {
           result = result.filter((entry) => {

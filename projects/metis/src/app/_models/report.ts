@@ -36,5 +36,5 @@ export interface ReportRequestWithData extends ReportRequest {
 }
 
 export interface ReportAvailability {
-  existsExternalTaskReport: boolean;
+  existsEngineTaskReport: boolean;
 }

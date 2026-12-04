@@ -56,10 +56,10 @@ export class DashboardComponent implements OnInit {
   */
   checkUpdateLog(executions: WorkflowExecution[]): void {
     if (this.showPluginLog) {
-      const showingId = this.showPluginLog.externalTaskId;
+      const showingId = this.showPluginLog.engineTaskId;
       executions
         .filter((execution) => {
-          return execution.metisPlugins.find((p) => p.externalTaskId === showingId);
+          return execution.metisPlugins.find((p) => p.engineTaskId === showingId);
         })
         .forEach((execution) => {
           this.showPluginLog = getCurrentPlugin(execution);

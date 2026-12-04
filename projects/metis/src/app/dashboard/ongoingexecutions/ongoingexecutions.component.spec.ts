@@ -43,7 +43,7 @@ describe('OngoingExecutionsComponent', () => {
         pluginStatus: 'RUNNING',
         pluginType: 'SOME_TYPE',
         id: '1',
-        externalTaskId: 'ext-1'
+        engineTaskId: 'ext-1'
       }
     };
 

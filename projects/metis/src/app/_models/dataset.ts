@@ -5,7 +5,7 @@ import { PublicationFitness } from './publication';
 export interface Dataset {
   id: string;
   datasetId: string;
-  ecloudDatasetId: string;
+  engineDatasetId: string;
   datasetName: string;
   datasetIdsToRedirectFrom?: Array<string>;
   provider?: string;

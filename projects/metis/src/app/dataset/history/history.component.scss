@@ -49,12 +49,21 @@ app-executions-grid-data {
   }
 }
 
+.copied-notification-wrapper,
 .head-text-wrapper {
-  background-color: variables-colours.$white;
   grid-column: 1/6;
-  padding: 0.5rem 1em;
   position: sticky;
   top: metis-variables-layout.$fixed-header-height;
+}
+
+.copied-notification-wrapper {
+  z-index: 2;
+}
+
+.head-text-wrapper {
+  background-color: variables-colours.$white;
+  cursor: copy;
+  padding: 0.5rem 1em;
   z-index: 1;
 
   &:not(:first-child) {

@@ -54,7 +54,7 @@ export class StatisticsComponent implements OnInit {
             result.results[0].metisPlugins
               .filter((pe: PluginExecution) => pe.pluginType === 'VALIDATION_EXTERNAL')
               .forEach((pe: PluginExecution) => {
-                this.taskId = pe.externalTaskId;
+                this.taskId = pe.engineTaskId;
               });
           }
         }),

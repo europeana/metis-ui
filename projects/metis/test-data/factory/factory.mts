@@ -118,7 +118,7 @@ function runPlugin(id: string, pmd: PluginMetadata, status: PluginStatus): Plugi
 
   return {
     id: id,
-    externalTaskId: id,
+    engineTaskId: id,
     pluginMetadata: pmd,
     topologyName: pmd.pluginType.toLowerCase() as TopologyName,
     pluginType: pmd.pluginType,
@@ -156,8 +156,8 @@ function runWorkflow(workflow: WorkflowX, executionId: string): WorkflowExecutio
     datasetId: workflow.datasetId,
     isIncremental: wConf.successDepublishRecords ? true : false,
     workflowStatus: WorkflowStatus.INQUEUE,
-    ecloudDatasetId: 'e-cloud-dataset-id',
-
+    engineDatasetId: 'engine-dataset-id',
+    engineBatchId: 'engine-batch-id',
     workflowPriority: 0,
     cancelling: false,
 
@@ -517,7 +517,7 @@ datasetXs = ((): Array<DatasetX> => {
           : 'Dataset_' + (parseInt(datasetId) + 1);
       const datasetX = {
         id: datasetId,
-        ecloudDatasetId: 'e-cloud-dataset-id-' + datasetId,
+        engineDatasetId: 'e-cloud-dataset-id-' + datasetId,
         xsltId: parseInt(datasetId) % 2 === 0 ? datasetId : undefined,
         datasetId: datasetId,
         datasetName: datasetName,
@@ -778,7 +778,7 @@ export function workflow(datasetId: string): Workflow | undefined {
 // /orchestrator/proxies/enrichment/task/external-task-id/report/exists
 export function reportExists(reportId: string): ReportAvailability {
   return {
-    existsExternalTaskReport: !!reportId
+    existsEngineTaskReport: !!reportId
   };
 }
 

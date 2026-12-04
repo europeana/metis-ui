@@ -325,7 +325,8 @@ export const mockWorkflowExecutionResults: Results<WorkflowExecution> = {
           startedDate: novemberFifth,
           updatedDate: novemberFifth,
           pluginStatus: PluginStatus.INQUEUE,
-          externalTaskId: '123',
+          engineTaskId: '123',
+          engineBatchId: '1',
           topologyName: 'normalization',
           executionProgress: {
             failRecords: 0,
@@ -354,7 +355,8 @@ export const mockWorkflowExecutionResults: Results<WorkflowExecution> = {
           startedDate: novemberFifth,
           updatedDate: novemberFifth,
           pluginStatus: PluginStatus.RUNNING,
-          externalTaskId: '123',
+          engineTaskId: '123',
+          engineBatchId: '1',
           topologyName: 'normalization',
           executionProgress: {
             failRecords: 0,
@@ -383,7 +385,8 @@ export const mockWorkflowExecutionResults: Results<WorkflowExecution> = {
           startedDate: novemberFifth,
           updatedDate: novemberFifth,
           pluginStatus: PluginStatus.FAILED,
-          externalTaskId: '123',
+          engineTaskId: '123',
+          engineBatchId: '1',
           topologyName: 'normalization',
           executionProgress: {
             failRecords: 0,
@@ -412,7 +415,8 @@ export const mockWorkflowExecutionResults: Results<WorkflowExecution> = {
           startedDate: novemberFifth,
           updatedDate: novemberFifth,
           pluginStatus: PluginStatus.CANCELLED,
-          externalTaskId: '123',
+          engineTaskId: '123',
+          engineBatchId: '1',
           topologyName: 'normalization',
           executionProgress: {
             failRecords: 0,
@@ -441,7 +445,8 @@ export const mockWorkflowExecutionResults: Results<WorkflowExecution> = {
           startedDate: novemberFifth,
           updatedDate: novemberFifth,
           pluginStatus: PluginStatus.FINISHED,
-          externalTaskId: '123',
+          engineTaskId: '123',
+          engineBatchId: '1',
           topologyName: 'normalization',
           executionProgress: {
             failRecords: 0,
@@ -543,7 +548,7 @@ export const mockReport: Report = {
 };
 
 export const mockReportAvailability: ReportAvailability = {
-  existsExternalTaskReport: true
+  existsEngineTaskReport: true
 };
 
 export const mockHarvestData: HarvestData = {

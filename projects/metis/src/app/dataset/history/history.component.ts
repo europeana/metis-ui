@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs/operators';
 
-import { copyExecutionAndTaskId, httpErrorNotification } from '../../_helpers';
+import { copyExecutionAndTaskId, httpErrorNotification, successNotification } from '../../_helpers';
 import {
   executionsIncludeDeleted,
   isWorkflowCompleted,
@@ -22,7 +22,7 @@ import {
   WorkflowExecution
 } from '../../_models';
 import { WorkflowService } from '../../_services';
-import { TranslatePipe } from '../../_translate';
+import { TranslatePipe, TranslateService } from '../../_translate';
 import { NotificationComponent } from '../../shared';
 import { ExecutionsDataGridComponent } from '../executions-data-grid';
 import { UsernameComponent } from '../username';
@@ -43,6 +43,7 @@ import { UsernameComponent } from '../username';
 export class HistoryComponent {
   private readonly workflows = inject(WorkflowService);
   private readonly router = inject(Router);
+  private readonly translate = inject(TranslateService);
 
   public executionsIncludeDeleted = executionsIncludeDeleted;
 
@@ -54,7 +55,6 @@ export class HistoryComponent {
 
   currentPage = signal<number>(0);
   report = signal<Report | undefined>(undefined);
-  contentCopied = signal<boolean>(false);
   templateRowIndex = signal<number>(0);
   manualNotification = signal<Notification | undefined>(undefined);
 
@@ -150,11 +150,16 @@ export class HistoryComponent {
 
   /** copyInformation
    * - copy current execution data to the clipboard
-   * - update the contentCopied variable
+   * - show a notification
    */
-  copyInformation(type: string, id1: string, id2: string): void {
-    copyExecutionAndTaskId(type, id1, id2);
-    this.contentCopied.set(true);
+  copyInformation(type: string, id1: string, id2: string, id3: string): void {
+    copyExecutionAndTaskId(type, id1, id2, id3);
+    this.manualNotification.set(
+      successNotification(this.translate.instant('taskInfoCopied'), {
+        fadeTime: 2000,
+        sticky: true
+      })
+    );
   }
 
   /** goToPreview

@@ -10,7 +10,7 @@
     class="orb-status labelled status-{{ plugin().pluginStatus.toLowerCase() }} {{
       plugin().pluginType.toLowerCase()
     }}"
-    (dblclick)="copyInformation(plugin().id, plugin().externalTaskId)"
+    (dblclick)="copyInformation(plugin().id, plugin().engineTaskId)"
     title="{{ plugin().pluginType.toLowerCase() }} ({{ 'doubleClickToCopy' | translate }})"
   ></span>
   <span class="plugin-name desktop"
@@ -123,7 +123,7 @@
       (click)="
         openFailReport(
           plugin().hasReport ? plugin().topologyName : undefined,
-          plugin().hasReport ? plugin().externalTaskId : undefined,
+          plugin().hasReport ? plugin().engineTaskId : undefined,
           plugin().failMessage
         )
       "

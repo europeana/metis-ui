@@ -188,6 +188,7 @@ export const LANG_EN_TRANS = {
   step: 'step',
   submit: 'Submit',
   systemTimeout: 'System (after timeout)',
+  taskInfoCopied: 'The task info has been copied',
   throttleLevel: 'Throttle level',
   throttleLevelWeak: 'Weak',
   throttleLevelMedium: 'Medium',
