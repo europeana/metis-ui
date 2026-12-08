@@ -49,7 +49,9 @@
       rel="stylesheet"
       type="text/css"
     />
-    <script src="/assets/env.js"></script>
+    <script>
+      document.write('<script src="/assets/env.js?v=' + Date.now() + '"><\/script>');
+    </script>
   </head>
   <body>
     <app-root></app-root>
