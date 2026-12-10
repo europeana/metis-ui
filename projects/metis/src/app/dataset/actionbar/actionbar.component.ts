@@ -68,10 +68,10 @@ export class ActionbarComponent implements OnChanges {
   currentEngineTaskId?: string;
   currentEngineBatchId?: string;
   currentTopology?: TopologyName;
-  isCompleted?: boolean;
+  isCompleted = signal<boolean>(false);
 
   checkCanCancelWorkflow = computed(() => {
-    if (this.isCompleted) {
+    if (this.isCompleted() || this.isCancelling()) {
       return false;
     }
     return canCancelWorkflow(this.lastExecutionData());
@@ -95,7 +95,8 @@ export class ActionbarComponent implements OnChanges {
     this.currentPlugin = getCurrentPlugin(value);
     this.currentStatus = this.currentPlugin.pluginStatus;
     this.isCancelling.set(value.cancelling);
-    this.isCompleted = isWorkflowCompleted(value);
+    this.isCompleted.set(isWorkflowCompleted(value));
+
     this.currentPluginName = this.currentPlugin.pluginType ?? '-';
     this.currentEngineTaskId = this.currentPlugin.engineTaskId;
     this.currentEngineBatchId = this.currentPlugin.engineBatchId;
@@ -114,7 +115,7 @@ export class ActionbarComponent implements OnChanges {
     this.now = this.currentPlugin.updatedDate ?? this.currentPlugin.startedDate;
     this.workflowPercentage = 0;
 
-    if (this.isCompleted) {
+    if (this.isCompleted()) {
       this.now =
         value.workflowStatus === WorkflowStatus.FINISHED ? value.finishedDate : value.updatedDate;
       this.currentStatus = value.workflowStatus;
