@@ -122,6 +122,48 @@ describe('ActionbarComponent', () => {
     );
   });
 
+  it('should determine if the workflow can be cancelled', (): void => {
+    // 1. No execution data -> false & button hidden
+    fixture.componentRef.setInput('lastExecutionData', undefined);
+    fixture.detectChanges();
+    expect(component.checkCanCancelWorkflow()).toBe(false);
+    expect(fixture.debugElement.query(By.css('.cancel-btn'))).toBeNull();
+
+    // 2. Running workflow (results[1]) & isCompleted is false -> true & button visible
+    fixture.componentRef.setInput('lastExecutionData', mockWorkflowExecutionResults.results[1]);
+    fixture.detectChanges();
+    expect(component.isCompleted()).toBe(false);
+    expect(component.checkCanCancelWorkflow()).toBe(true);
+    expect(fixture.debugElement.query(By.css('.cancel-btn'))).toBeTruthy();
+
+    // 3. Explicit isCompleted signal set to true while execution is still running -> false & button hidden
+    component.isCompleted.set(true);
+    fixture.detectChanges();
+    expect(component.checkCanCancelWorkflow()).toBe(false);
+    expect(fixture.debugElement.query(By.css('.cancel-btn'))).toBeNull();
+
+    // Reset isCompleted back to false for remaining checks
+    component.isCompleted.set(false);
+    fixture.detectChanges();
+
+    // 4. Running workflow that is already cancelling -> false & button hidden
+    const cancellingExec = {
+      ...mockWorkflowExecutionResults.results[1],
+      cancelling: true
+    };
+    fixture.componentRef.setInput('lastExecutionData', cancellingExec);
+    fixture.detectChanges();
+    expect(component.checkCanCancelWorkflow()).toBe(false);
+    expect(fixture.debugElement.query(By.css('.cancel-btn'))).toBeNull();
+
+    // 5. Finished workflow (results[4]) sets isCompleted to true -> false & button hidden
+    fixture.componentRef.setInput('lastExecutionData', mockWorkflowExecutionResults.results[4]);
+    fixture.detectChanges();
+    expect(component.isCompleted()).toBe(true);
+    expect(component.checkCanCancelWorkflow()).toBe(false);
+    expect(fixture.debugElement.query(By.css('.cancel-btn'))).toBeNull();
+  });
+
   it('should run a workflow', (): void => {
     fixture.componentRef.setInput('lastExecutionData', mockWorkflowExecutionResults.results[4]);
 
