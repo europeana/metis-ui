@@ -136,7 +136,13 @@ describe('ActionbarComponent', () => {
     expect(component.checkCanCancelWorkflow()).toBe(true);
     expect(fixture.debugElement.query(By.css('.cancel-btn'))).toBeTruthy();
 
-    // 3. Explicit isCompleted signal set to true while execution is still running -> false & button hidden
+    // 3. Explicit isCancelling signal set to true while execution is still running -> false & button hidden
+    component.isCancelling.set(true);
+    fixture.detectChanges();
+    expect(component.checkCanCancelWorkflow()).toBe(false);
+    component.isCancelling.set(false);
+
+    // 4. Explicit isCompleted signal set to true while execution is still running -> false & button hidden
     component.isCompleted.set(true);
     fixture.detectChanges();
     expect(component.checkCanCancelWorkflow()).toBe(false);
@@ -146,7 +152,7 @@ describe('ActionbarComponent', () => {
     component.isCompleted.set(false);
     fixture.detectChanges();
 
-    // 4. Running workflow that is already cancelling -> false & button hidden
+    // 5. Running workflow that is already cancelling -> false & button hidden
     const cancellingExec = {
       ...mockWorkflowExecutionResults.results[1],
       cancelling: true
@@ -156,7 +162,7 @@ describe('ActionbarComponent', () => {
     expect(component.checkCanCancelWorkflow()).toBe(false);
     expect(fixture.debugElement.query(By.css('.cancel-btn'))).toBeNull();
 
-    // 5. Finished workflow (results[4]) sets isCompleted to true -> false & button hidden
+    // 6. Finished workflow (results[4]) sets isCompleted to true -> false & button hidden
     fixture.componentRef.setInput('lastExecutionData', mockWorkflowExecutionResults.results[4]);
     fixture.detectChanges();
     expect(component.isCompleted()).toBe(true);
