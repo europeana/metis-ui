@@ -8,6 +8,12 @@ hr {
   margin: 0 1rem 1rem 1rem;
 }
 
+.notification-wrapper {
+  position: sticky;
+  top: 3.8em;
+  z-index: 1;
+}
+
 .star {
   padding-left: 0.5rem;
   color: variables-colours.$gray-lighter;

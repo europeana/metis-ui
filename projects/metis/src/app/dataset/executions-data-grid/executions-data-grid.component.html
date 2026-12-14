@@ -10,7 +10,7 @@
     class="orb-status labelled status-{{ plugin().pluginStatus.toLowerCase() }} {{
       plugin().pluginType.toLowerCase()
     }}"
-    (dblclick)="copyInformation(plugin().id, plugin().engineTaskId)"
+    (dblclick)="copyInformation(plugin().id, plugin().engineTaskId, plugin().engineBatchId)"
     title="{{ plugin().pluginType.toLowerCase() }} ({{ 'doubleClickToCopy' | translate }})"
   ></span>
   <span class="plugin-name desktop"

@@ -72,6 +72,7 @@
         [workflowExecutionId]="wpe.id"
         (openPreview)="goToPreview($event)"
         (setReportMsg)="openFailReport($event)"
+        (contentCopied)="contentCopied()"
       ></app-executions-grid-data>
     }
   }

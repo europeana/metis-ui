@@ -21,10 +21,12 @@
 ) {
   <div class="dashboard-wrapper">
     @if (notification) {
-      <app-notification
-        [notification]="notification"
-        (closed)="clearNotification()"
-      ></app-notification>
+      <div class="notification-wrapper">
+        <app-notification
+          [notification]="notification"
+          (closed)="clearNotification()"
+        ></app-notification>
+      </div>
     }
     @if (datasetData()) {
       <div>
@@ -58,6 +60,7 @@
               [datasetId]="datasetId"
               [lastExecutionData]="lastExecutionData()"
               (setReportMsg)="setReportMsg($event)"
+              (contentCopied)="contentCopied()"
             ></app-lastexecution>
           </div>
         </div>

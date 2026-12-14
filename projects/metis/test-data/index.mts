@@ -797,6 +797,14 @@ new (class extends TestDataServer {
 
     const requestHandled = this.routeToFile(request, response, route);
 
+    if (route === '/datasets') {
+      response.end(
+        JSON.stringify({
+          datasetId: '0'
+        })
+      );
+      return;
+    }
     if (!requestHandled) {
       if (request.method === 'PUT') {
         let body = '';

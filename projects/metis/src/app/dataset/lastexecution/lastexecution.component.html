@@ -25,6 +25,7 @@
       [plugin]="plugin"
       [isIncremental]="isIncremental()"
       (setReportMsg)="openFailReport($event)"
+      (contentCopied)="contentCopied.emit()"
       [applyStripe]="i % 2 === 1"
     ></app-executions-grid-data>
   }

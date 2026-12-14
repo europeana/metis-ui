@@ -33,6 +33,22 @@ context('metis-ui', () => {
       it('should not show the fitness options', () => {
         cy.get(selFitnessOps).should('not.exist');
       });
+
+      it('should show the "new" notification', () => {
+        const selNotification = '.success-notification';
+
+        cy.get(selNotification).should('not.exist');
+        cy.get('#dataset-name').type('t_' + Date.now());
+        cy.get('#provider').type('p_' + Date.now());
+        cy.get('#country').select('Denmark');
+        cy.get('#language').select('Danish');
+
+        const selSubmit = '.form-fields .submit';
+
+        cy.get(selSubmit).should('be.enabled');
+        cy.get(selSubmit).click();
+        cy.get(selNotification).contains('New dataset created').should('exist');
+      });
     });
 
     describe('Edit Existing', () => {

@@ -128,8 +128,9 @@ export class HistoryComponent {
 
   notification = computed<Notification | undefined>(() => {
     const manual = this.manualNotification();
-    if (manual) return manual;
-
+    if (manual) {
+      return manual;
+    }
     const error = this.historyResource.error() as HttpErrorResponse | undefined;
     return error ? httpErrorNotification(error) : undefined;
   });
@@ -153,8 +154,14 @@ export class HistoryComponent {
    * - show a notification
    */
   copyInformation(type: string, id1: string, id2: string, id3: string): void {
-    console.log('allExecutions, ' + JSON.stringify(this.allExecutions(), null, 4));
     copyExecutionAndTaskId(type, id1, id2, id3);
+    this.contentCopied();
+  }
+
+  /** contentCopied
+   * - show a notification
+   */
+  contentCopied(): void {
     this.manualNotification.set(
       successNotification(this.translate.instant('taskInfoCopied'), {
         fadeTime: 2000,

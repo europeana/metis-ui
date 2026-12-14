@@ -1,5 +1,5 @@
 import { DatePipe, NgClass, NgTemplateOutlet } from '@angular/common';
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { copyExecutionAndTaskId } from '../../_helpers';
 import {
   DepublicationReason,
@@ -34,7 +34,7 @@ export class ExecutionsDataGridComponent {
 
   openPreview = output<PreviewFilters>();
   setReportMsg = output<ReportRequest | undefined>();
-  contentCopied = signal<boolean>(false);
+  contentCopied = output<void>();
 
   applyHighlight = computed<boolean>(() => this.plugin().pluginStatus === PluginStatus.RUNNING);
 
@@ -62,9 +62,9 @@ export class ExecutionsDataGridComponent {
   /** copyInformation
    * copy current execution data to the clipboard
    */
-  copyInformation(id: string, extId = ''): void {
-    copyExecutionAndTaskId('plugin', extId, id);
-    this.contentCopied.set(true);
+  copyInformation(id: string, engineTaskId = '', engineBatchId = ''): void {
+    copyExecutionAndTaskId('plugin', engineTaskId, id, engineBatchId);
+    this.contentCopied.emit();
   }
 
   /** pluginIsHarvest
