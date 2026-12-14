@@ -11,7 +11,7 @@
     <div
       class="head-text-wrapper"
       (dblclick)="
-        copyInformation('execution', wpe.id, wpe.engineDatasetId ?? '', wpe.engineBatchId ?? '')
+        copyInformation('execution', wpe.id, wpe.engineDatasetId ?? '', 'wpe.engineBatchId')
       "
       title="{{ 'doubleClickToCopy' | translate }}"
     >
