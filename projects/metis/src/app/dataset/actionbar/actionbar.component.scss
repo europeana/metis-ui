@@ -5,6 +5,15 @@
 
 $border-radius: 8px;
 
+.copied-notification-wrapper {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.copy {
+  cursor: copy;
+}
+
 .icon-workflow {
   position: relative;
   margin-left: 24px;

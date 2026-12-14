@@ -175,8 +175,12 @@ describe('ActionbarComponent', () => {
 
   it('should copy information', (): void => {
     const clipboardSpy = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
+    const mockExec = { metisPlugins: [{}] } as any;
+    fixture.componentRef.setInput('lastExecutionData', mockExec);
+    component.ngOnChanges({ lastExecutionData: { currentValue: mockExec } as any });
+    fixture.detectChanges();
 
-    component.copyInformation('plugin', '1', '2');
+    component.copyInformation();
     fixture.detectChanges();
 
     expect(clipboardSpy).toHaveBeenCalled();

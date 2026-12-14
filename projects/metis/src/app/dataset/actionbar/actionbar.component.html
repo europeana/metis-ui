@@ -1,11 +1,17 @@
+<div class="copied-notification-wrapper">
+  <app-notification
+    [notification]="notification()"
+    (closed)="notification.set(undefined)"
+  ></app-notification>
+</div>
 @let lastExecData = lastExecutionData();
 @if (lastExecData && !isStarting() && !isCancelling()) {
   <div class="metis-dataset-info-block dataset-actionbar">
     <div class="status">
       <strong
-        class="uppercase tooltip"
+        class="uppercase tooltip copy"
         title="{{ 'doubleClickToCopy' | translate }}"
-        (dblclick)="copyInformation('plugin', currentEngineTaskId || '', currentPlugin!.id)"
+        (dblclick)="copyInformation()"
         >{{ currentPluginName! | renameWorkflow }}</strong
       >
       @switch (currentStatus) {
