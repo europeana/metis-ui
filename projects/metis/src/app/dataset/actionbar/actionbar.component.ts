@@ -10,13 +10,11 @@ import {
   SimpleChanges
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NotificationComponent } from '../../shared';
-import { canCancelWorkflow, copyExecutionAndTaskId, successNotification } from '../../_helpers';
+import { canCancelWorkflow, copyExecutionAndTaskId } from '../../_helpers';
 
 import {
   getCurrentPlugin,
   isWorkflowCompleted,
-  Notification,
   PluginExecution,
   PluginStatus,
   ReportRequest,
@@ -39,7 +37,6 @@ import { UsernameComponent } from '../username';
     DecimalPipe,
     TitleCasePipe,
     DatePipe,
-    NotificationComponent,
     TranslatePipe,
     RenameWorkflowPipe
   ]
@@ -56,11 +53,10 @@ export class ActionbarComponent implements OnChanges {
 
   startWorkflow = output<void>();
   setReportMsg = output<ReportRequest | undefined>();
+  contentCopied = output<void>();
 
   readonly PluginStatus = PluginStatus;
   readonly isCancelling = signal<boolean | undefined>(undefined);
-
-  notification = signal<Notification | undefined>(undefined);
 
   currentPlugin?: PluginExecution;
   now?: string;
@@ -172,6 +168,7 @@ export class ActionbarComponent implements OnChanges {
 
   /** copyInformation
   /* after double clicking, copy the execution and task id to the clipboard
+  /* emit event to trigger copied notification
   */
   copyInformation(): void {
     copyExecutionAndTaskId(
@@ -180,12 +177,6 @@ export class ActionbarComponent implements OnChanges {
       this.currentPlugin!.id,
       this.currentEngineBatchId
     );
-
-    this.notification.set(
-      successNotification('taskInfoCopied', {
-        fadeTime: 2000,
-        sticky: true
-      }) as Notification
-    );
+    this.contentCopied.emit();
   }
 }

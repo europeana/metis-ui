@@ -55,7 +55,9 @@
               [isStarting]="isStarting()"
               (startWorkflow)="startWorkflow()"
               (setReportMsg)="setReportMsg($event)"
+              (contentCopied)="contentCopied()"
             ></app-actionbar>
+
             <app-lastexecution
               [datasetId]="datasetId"
               [lastExecutionData]="lastExecutionData()"

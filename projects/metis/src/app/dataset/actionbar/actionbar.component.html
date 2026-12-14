@@ -1,9 +1,3 @@
-<div class="copied-notification-wrapper">
-  <app-notification
-    [notification]="notification()"
-    (closed)="notification.set(undefined)"
-  ></app-notification>
-</div>
 @let lastExecData = lastExecutionData();
 @if (lastExecData && !isStarting() && !isCancelling()) {
   <div class="metis-dataset-info-block dataset-actionbar">
