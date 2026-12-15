@@ -4,7 +4,11 @@ context('metis-ui', () => {
   const selOrb = '.orb-status';
 
   beforeEach(() => {
-    cy.visit('/dataset/log/0');
+    cy.visit('/dataset/log/0', {
+      onBeforeLoad(win) {
+        cy.stub(win.navigator.clipboard, 'writeText').resolves().as('copy');
+      }
+    });
     cy.get(selNotification).should('not.exist');
   });
 

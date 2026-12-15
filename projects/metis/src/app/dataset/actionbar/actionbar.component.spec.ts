@@ -68,8 +68,8 @@ describe('ActionbarComponent', () => {
     fixture.detectChanges();
 
     expect(component.assignExecutionData).toHaveBeenCalled();
-    expect(component.totalInDataset).toBeFalsy();
-    expect(component.now).toBeFalsy();
+    expect(component.totalInDataset()).toBeFalsy();
+    expect(component.now()).toBeFalsy();
   });
 
   it('should update fields based on the last execution', () => {
@@ -97,9 +97,9 @@ describe('ActionbarComponent', () => {
     component.ngOnChanges({ lastExecutionData: { currentValue: mockExec } as any });
     fixture.detectChanges();
 
-    expect(component.currentPluginName).toBe('VALIDATION');
-    expect(component.totalErrors).toBe(3);
-    expect(component.workflowPercentage).toBe(20);
+    expect(component.currentPluginName()).toBe('VALIDATION');
+    expect(component.totalErrors()).toBe(3);
+    expect(component.workflowPercentage()).toBe(20);
   });
 
   it('should cancel', (): void => {

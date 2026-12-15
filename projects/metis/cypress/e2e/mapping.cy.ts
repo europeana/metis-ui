@@ -9,7 +9,6 @@ context('metis-ui', () => {
 
     const apiUrl =
       '/orchestrator/proxies/records?workflowExecutionId=0&pluginType=VALIDATION_EXTERNAL&nextPage=';
-    const force = { force: true };
     const selBtnInitDefault = '[data-e2e=xslt-init-default]';
     const selBtnTryDefaultXSLT = '[data-e2e=xslt-try-default]';
     const selEditors = '.view-sample';
@@ -35,15 +34,13 @@ context('metis-ui', () => {
       cy.url().should('contain', '/preview');
       cy.url().should('not.contain', '/mapping');
       cy.contains('button', btnLabel).should('have.length', 1);
-      cy.contains('button', btnLabel).click(force);
+      cy.contains('button', btnLabel).click();
       cy.url().should('not.contain', '/preview');
       cy.url().should('contain', '/mapping');
     });
 
     it('should show try out XSLT (fail because empty)', () => {
       cy.get(selSampleEmpty).should('not.exist');
-      cy.wait(1);
-
       setEmptyDataResult(apiUrl, true);
 
       cy.get(selBtnTryDefaultXSLT).first().click();
@@ -54,7 +51,6 @@ context('metis-ui', () => {
 
     it('should show try out XSLT (http failure)', () => {
       cy.get(selSampleEmpty).should('not.exist');
-      cy.wait(1);
 
       const url = Cypress.expose('dataServer') + apiUrl + UrlManipulation.RETURN_401;
       cy.request(url);
@@ -91,10 +87,12 @@ context('metis-ui', () => {
     it('should save XSLT', () => {
       cy.visit('/dataset/mapping/1');
       cy.get(selBtnInitDefault).click();
-      cy.wait(100);
+
+      cy.get('.CodeMirror.cm-s-default').should('exist');
       cy.get(selSuccessNotification).should('not.exist');
       cy.get(selErrorNotification).should('not.exist');
-      cy.contains('button', 'Save').click(force);
+
+      cy.contains('button', 'Save').click();
       cy.get(selSuccessNotification).should('have.length', 1);
       cy.get(selErrorNotification).should('not.exist');
     });
@@ -104,8 +102,9 @@ context('metis-ui', () => {
       const selErrorNotification = '.error-notification';
 
       cy.visit('/dataset/mapping/1');
+
       cy.get(selBtnInitDefault).click();
-      cy.wait(100);
+      cy.get('.CodeMirror.cm-s-default').should('exist');
       cy.get(selSuccessNotification).should('not.exist');
       cy.get(selErrorNotification).should('not.exist');
 
@@ -118,7 +117,7 @@ context('metis-ui', () => {
           cast.CodeMirror.setValue('fail');
         });
 
-      cy.contains('button', 'Save').click(force);
+      cy.contains('button', 'Save').click();
       cy.get(selSuccessNotification).should('not.exist');
       cy.get(selErrorNotification).should('have.length', 1);
     });

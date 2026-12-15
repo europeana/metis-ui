@@ -6,9 +6,9 @@
         class="uppercase tooltip copy"
         title="{{ 'doubleClickToCopy' | translate }}"
         (dblclick)="copyInformation()"
-        >{{ currentPluginName! | renameWorkflow }}</strong
+        >{{ currentPluginName()! | renameWorkflow }}</strong
       >
-      @switch (currentStatus) {
+      @switch (currentStatus()) {
         @case (PluginStatus.CANCELLED) {
           <ng-container i18n="pluginStatus@@pluginStatusCancelled">
             Cancelled by
@@ -39,47 +39,47 @@
         }
         @default {
           <!-- CLEANING, PENDING, RUNNING, FINISHED, FAILED -->
-          {{ currentStatus || '' | titlecase }}
+          {{ currentStatus() || '' | titlecase }}
         }
       }
     </div>
     <!-- show progress bar -->
     <div class="progress">
-      @if (!isCompleted) {
+      @if (!isCompleted()) {
         <div class="progress-status">
           <span class="progress-statusnumbers"
-            >{{ totalProcessed }}
+            >{{ totalProcessed() }}
 
-            @if (totalErrors) {
-              <span class="errors">({{ totalErrors }})</span>
+            @if (totalErrors()) {
+              <span class="errors">({{ totalErrors() }})</span>
             }
-            / {{ totalInDataset >= 0 ? totalInDataset : ('unknown' | translate) }}</span
+            / {{ totalInDataset() >= 0 ? totalInDataset() : ('unknown' | translate) }}</span
           >
           <span class="progress-percentage"
             >{{
-              workflowPercentage >= 0
-                ? (workflowPercentage | number: '1.0-0')
+              workflowPercentage() >= 0
+                ? (workflowPercentage() | number: '1.0-0')
                 : ('unknown' | translate)
             }}%</span
           >
         </div>
       }
-      @if (!isCompleted) {
+      @if (!isCompleted()) {
         <div class="progressbar">
           <div
             class="progressbar-done"
-            [style.width.%]="workflowPercentage >= 0 ? workflowPercentage : 0"
+            [style.width.%]="workflowPercentage() >= 0 ? workflowPercentage() : 0"
           ></div>
         </div>
       }
     </div>
     <!-- show date and time -->
     <div class="datetime">
-      <span class="date">{{ now | date: 'dd/MM/yyyy' }}</span>
-      @if (now) {
+      <span class="date">{{ now() | date: 'dd/MM/yyyy' }}</span>
+      @if (now()) {
         <span class="datedivider">-</span>
       }
-      <span class="time">{{ now | date: 'HH:mm' }}</span>
+      <span class="time">{{ now() | date: 'HH:mm' }}</span>
     </div>
 
     <!-- show started by -->
@@ -108,7 +108,7 @@
             >
           </li>
         }
-        @if (hasReport && currentEngineTaskId && currentTopology) {
+        @if (hasReport() && currentEngineTaskId() && currentTopology()) {
           <li class="nav-ctrl">
             <a
               class="nav-btn report-btn svg-icon-report tooltip"
@@ -118,7 +118,7 @@
             >
           </li>
         }
-        @if (isCompleted) {
+        @if (isCompleted()) {
           <li class="nav-ctrl">
             <a class="nav-btn newaction-btn" (click)="beginWorkflow()">
               <span class="icon-workflow">{{ 'runWorkflow' | translate }}</span>
