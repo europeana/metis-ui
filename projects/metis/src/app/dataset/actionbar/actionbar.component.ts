@@ -1,24 +1,13 @@
 import { DatePipe, DecimalPipe, TitleCasePipe } from '@angular/common';
-import {
-  Component,
-  computed,
-  inject,
-  input,
-  OnChanges,
-  output,
-  signal,
-  SimpleChanges
-} from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { canCancelWorkflow, copyExecutionAndTaskId } from '../../_helpers';
 
 import {
   getCurrentPlugin,
   isWorkflowCompleted,
-  PluginExecution,
   PluginStatus,
   ReportRequest,
-  TopologyName,
   Workflow,
   WorkflowExecution,
   WorkflowStatus
@@ -41,7 +30,7 @@ import { UsernameComponent } from '../username';
     RenameWorkflowPipe
   ]
 })
-export class ActionbarComponent implements OnChanges {
+export class ActionbarComponent {
   private readonly workflows = inject(WorkflowService);
 
   datasetId = input.required<string>();
@@ -56,25 +45,70 @@ export class ActionbarComponent implements OnChanges {
   contentCopied = output<void>();
 
   readonly PluginStatus = PluginStatus;
-  readonly isCancelling = signal<boolean | undefined>(undefined);
+  readonly isCancelling = computed(() => this.lastExecutionData()?.cancelling);
 
-  currentPlugin = signal<PluginExecution | undefined>(undefined);
-  now = signal<string | undefined>(undefined);
+  currentPlugin = computed(() => {
+    const data = this.lastExecutionData();
+    return data ? getCurrentPlugin(data) : undefined;
+  });
 
-  workflowPercentage = signal(0);
+  isCompleted = computed(() => {
+    const data = this.lastExecutionData();
+    return data ? isWorkflowCompleted(data) : undefined;
+  });
 
-  totalErrors = signal(0);
-  hasReport = signal(false);
-  totalInDataset = signal(0);
-  totalProcessed = signal(0);
+  currentPluginName = computed(() => this.currentPlugin()?.pluginType ?? '-');
+  currentEngineTaskId = computed(() => this.currentPlugin()?.engineTaskId);
+  currentEngineBatchId = computed(() => this.currentPlugin()?.engineBatchId);
+  currentTopology = computed(() => this.currentPlugin()?.topologyName);
 
-  currentStatus = signal<string | undefined>(undefined);
-  currentPluginName = signal<string | undefined>(undefined);
-  currentEngineTaskId = signal<string | undefined>(undefined);
-  currentEngineBatchId = signal<string | undefined>(undefined);
-  currentTopology = signal<TopologyName | undefined>(undefined);
+  totalErrors = computed(() => {
+    const progress = this.currentPlugin()?.executionProgress;
+    return progress ? progress.failRecords + progress.failDepublishRecords : 0;
+  });
 
-  isCompleted = signal<boolean | undefined>(undefined);
+  hasReport = computed(() => {
+    return !!this.currentPlugin()?.hasReport || this.totalErrors() > 0;
+  });
+
+  totalProcessed = computed(() => {
+    const progress = this.currentPlugin()?.executionProgress;
+    return progress ? progress.processedRecords - this.totalErrors() : 0;
+  });
+
+  totalInDataset = computed(() => {
+    return this.currentPlugin()?.executionProgress?.expectedRecords ?? 0;
+  });
+
+  currentStatus = computed(() => {
+    const data = this.lastExecutionData();
+    if (!data) return undefined;
+    return this.isCompleted() ? data.workflowStatus : this.currentPlugin()?.pluginStatus;
+  });
+
+  now = computed(() => {
+    const data = this.lastExecutionData();
+    const current = this.currentPlugin();
+    if (!data || !current) return undefined;
+
+    if (this.isCompleted()) {
+      return data.workflowStatus === WorkflowStatus.FINISHED ? data.finishedDate : data.updatedDate;
+    }
+    return current.updatedDate ?? current.startedDate;
+  });
+
+  workflowPercentage = computed(() => {
+    const progress = this.currentPlugin()?.executionProgress;
+    if (
+      !this.isCompleted() &&
+      progress &&
+      this.totalProcessed() !== 0 &&
+      this.totalInDataset() !== 0
+    ) {
+      return progress.progressPercentage;
+    }
+    return 0;
+  });
 
   checkCanCancelWorkflow = computed(() => {
     if (this.isCompleted()) {
@@ -83,72 +117,16 @@ export class ActionbarComponent implements OnChanges {
     return canCancelWorkflow(this.lastExecutionData());
   });
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['lastExecutionData']) {
-      const currentValue = this.lastExecutionData();
-      if (currentValue) {
-        this.assignExecutionData(currentValue);
-      }
-    }
-  }
-
-  /** assignExecutionData
-  /* - extract the model to the component
-  /* - optionally show the log
-  /*  @param {WorkflowExecution} value - the execution data
-  */
-  assignExecutionData(value: WorkflowExecution): void {
-    const current = getCurrentPlugin(value);
-
-    this.currentPlugin.set(current);
-    this.currentStatus.set(current.pluginStatus);
-
-    this.isCancelling.set(value.cancelling);
-    this.isCompleted.set(isWorkflowCompleted(value));
-
-    this.currentPluginName.set(current.pluginType ?? '-');
-    this.currentEngineTaskId.set(current.engineTaskId);
-    this.currentEngineBatchId.set(current.engineBatchId);
-
-    this.currentTopology.set(current.topologyName);
-
-    const { executionProgress } = current;
-
-    if (executionProgress) {
-      // extract progress-tracking variables
-      this.totalErrors.set(executionProgress.failRecords + executionProgress.failDepublishRecords);
-      this.hasReport.set(!!current.hasReport || this.totalErrors() > 0);
-      this.totalProcessed.set(executionProgress.processedRecords - this.totalErrors());
-      this.totalInDataset.set(executionProgress.expectedRecords);
-    }
-
-    this.now.set(current.updatedDate ?? current.startedDate);
-    this.workflowPercentage.set(0);
-
-    if (this.isCompleted()) {
-      this.now.set(
-        value.workflowStatus === WorkflowStatus.FINISHED ? value.finishedDate : value.updatedDate
-      );
-      this.currentStatus.set(value.workflowStatus);
-    } else if (
-      current.executionProgress &&
-      this.totalProcessed() !== 0 &&
-      this.totalInDataset() !== 0
-    ) {
-      this.workflowPercentage.set(current.executionProgress.progressPercentage);
-    }
-  }
-
   /** beginWorkflow
-  /* emit startWorkflow event
-  */
+   * emit startWorkflow event
+   */
   beginWorkflow(): void {
     this.startWorkflow.emit();
   }
 
   /** cancelWorkflow
-  /* cancel the workflow
-  */
+   * cancel the workflow
+   */
   cancelWorkflow(): void {
     const currentExecution = this.lastExecutionData();
     if (currentExecution) {
@@ -161,8 +139,8 @@ export class ActionbarComponent implements OnChanges {
   }
 
   /** openFailReport
-  /* open the fail report
-  */
+   * open the fail report
+   */
   openFailReport(): void {
     this.setReportMsg.emit({
       pluginType: this.currentPlugin()?.pluginType,
@@ -173,14 +151,17 @@ export class ActionbarComponent implements OnChanges {
   }
 
   /** copyInformation
-  /* after double clicking, copy the execution and task id to the clipboard
-  /* emit event to trigger copied notification
-  */
+   * after double clicking, copy the execution and task id to the clipboard
+   * emit event to trigger copied notification
+   */
   copyInformation(): void {
+    const plugin = this.currentPlugin();
+    if (!plugin) return;
+
     copyExecutionAndTaskId(
       'plugin',
       this.currentEngineTaskId() || '',
-      this.currentPlugin()!.id,
+      plugin.id,
       this.currentEngineBatchId()
     );
     this.contentCopied.emit();
