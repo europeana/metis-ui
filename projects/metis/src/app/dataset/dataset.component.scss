@@ -1,3 +1,4 @@
+@use 'shared-styles/assets/sass/pandora/settings/metis-variables-layout';
 @use 'shared-styles/assets/sass/scss/generic/variables-colours';
 
 hr {
@@ -10,7 +11,7 @@ hr {
 
 .notification-wrapper {
   position: sticky;
-  top: 3.8em;
+  top: metis-variables-layout.$fixed-header-height;
   z-index: 1;
 }
 

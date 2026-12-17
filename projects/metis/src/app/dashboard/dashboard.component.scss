@@ -1,3 +1,4 @@
+@use 'shared-styles/assets/sass/pandora/settings/metis-variables-layout';
 @use 'shared-styles/assets/sass/scss/generic/variables-colours';
 @use 'shared-styles/assets/sass/scss/iconography/svg-icons-metis';
 
@@ -22,7 +23,6 @@
 .link-new-dataset {
   color: variables-colours.$eu-jade-dark;
   font-weight: bold;
-  //margin: -1px 3rem 0 -1px;
   padding: 0.2em 0.4em 0.2em 0.2em;
 
   &:hover {
@@ -46,6 +46,12 @@
   strong {
     font-size: 1.25rem;
   }
+}
+
+.notification-wrapper {
+  position: sticky;
+  top: metis-variables-layout.$fixed-header-height;
+  z-index: 5;
 }
 
 .sr-only {

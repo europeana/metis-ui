@@ -16,12 +16,20 @@
     </p>
   </div>
 
+  <div class="notification-wrapper">
+    <app-notification
+      (closed)="notificationClosed()"
+      [notification]="notification()"
+    ></app-notification>
+  </div>
+
   @if (!runningIsFirstLoading()) {
     <div class="metis-dashboard">
       <div class="metis-dashboard-left">
         <app-ongoingexecutions
           [runningExecutions]="runningExecutions"
           [selectedExecutionDsId]="selectedExecutionDsId()"
+          (contentCopied)="notifyCopied()"
         ></app-ongoingexecutions>
       </div>
 

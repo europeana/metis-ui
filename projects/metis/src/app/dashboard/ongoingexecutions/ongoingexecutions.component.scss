@@ -48,6 +48,10 @@ h3 {
     grid-column: 1;
   }
 
+  .tooltip {
+    cursor: copy;
+  }
+
   .tooltip,
   .workflowname {
     display: block;

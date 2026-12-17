@@ -67,9 +67,10 @@ describe('OngoingExecutionsComponent', () => {
 
   it('should copy information and update the state signal', () => {
     vi.spyOn(navigator.clipboard, 'writeText');
+    vi.spyOn(component.contentCopied, 'emit');
     component.copyInformation('plugin', '1', '2');
     fixture.detectChanges();
-    expect(component.contentCopied()).toBe(true);
+    expect(component.contentCopied.emit).toHaveBeenCalled();
     expect(navigator.clipboard.writeText).toHaveBeenCalled();
   });
 
