@@ -12,6 +12,18 @@ context('metis-ui', () => {
     cy.get(selNotification).should('not.exist');
   });
 
+  it('notify copied (dashboard)', () => {
+    cy.visit('/dashboard', {
+      onBeforeLoad(win) {
+        cy.stub(win.navigator.clipboard, 'writeText').resolves().as('copy');
+      }
+    });
+    cy.get(selNotification).should('not.exist');
+
+    cy.get('.ongoing-executions .tooltip').eq(0).dblclick();
+    cy.get(selNotification).contains(msgCopied).should('exist');
+  });
+
   it('notify copied (actionbar)', () => {
     const selActionBar = '.dataset-actionbar';
     const selBtnCopy = selActionBar + ' .status .copy';

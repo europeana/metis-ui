@@ -76,6 +76,12 @@ describe('DashboardComponent', () => {
       expect(component).toBeTruthy();
     });
 
+    it('should notify when copied', () => {
+      expect(component.notification()).toBeFalsy();
+      component.notifyCopied();
+      expect(component.notification()).toBeTruthy();
+    });
+
     it('should open log messages', () => {
       component.showPluginLog = mockPluginLog;
       fixture.detectChanges();

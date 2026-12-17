@@ -99,6 +99,45 @@ describe('ActionbarComponent', () => {
     expect(component.workflowPercentage()).toBe(20);
   });
 
+  it('should compute now() and currentStatus() for finished and failed completed workflows', () => {
+    // Completed & FINISHED -> uses finishedDate and workflowStatus
+    fixture.componentRef.setInput('lastExecutionData', {
+      workflowStatus: WorkflowStatus.FINISHED,
+      finishedDate: '2026-10-01',
+      updatedDate: '2026-10-02',
+      metisPlugins: [{ pluginStatus: 'FINISHED', updatedDate: '2026-09-30' }]
+    } as any);
+    fixture.detectChanges();
+
+    expect(component.isCompleted()).toBe(true);
+    expect(component.currentStatus()).toBe(WorkflowStatus.FINISHED);
+    expect(component.now()).toBe('2026-10-01');
+
+    // Completed & FAILED -> uses updatedDate and workflowStatus
+    fixture.componentRef.setInput('lastExecutionData', {
+      workflowStatus: WorkflowStatus.FAILED,
+      finishedDate: '2026-10-01',
+      updatedDate: '2026-10-02',
+      metisPlugins: [{ pluginStatus: 'FAILED', updatedDate: '2026-09-30' }]
+    } as any);
+    fixture.detectChanges();
+
+    expect(component.isCompleted()).toBe(true);
+    expect(component.currentStatus()).toBe(WorkflowStatus.FAILED);
+    expect(component.now()).toBe('2026-10-02');
+  });
+
+  it('should fall back to startedDate when running plugin has no updatedDate', () => {
+    fixture.componentRef.setInput('lastExecutionData', {
+      workflowStatus: WorkflowStatus.RUNNING,
+      metisPlugins: [{ pluginStatus: 'RUNNING', startedDate: '2026-09-25' }]
+    } as any);
+    fixture.detectChanges();
+
+    expect(component.currentStatus()).toBe('RUNNING');
+    expect(component.now()).toBe('2026-09-25');
+  });
+
   it('should cancel', (): void => {
     vi.spyOn(workflows, 'promptCancelThisWorkflow');
     component.cancelWorkflow();

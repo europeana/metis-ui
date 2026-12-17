@@ -129,6 +129,12 @@ describe('Dataset Component', () => {
       expect(component.workflowFormRef()?.onHeaderSynchronised).toHaveBeenCalled();
     });
 
+    it('handles contentCopied events', () => {
+      expect(component.notification).toBeFalsy();
+      component.contentCopied();
+      expect(component.notification).toBeTruthy();
+    });
+
     it('should call setLinkCheck on its workflowFormRef', () => {
       const spy = vi.fn();
 
