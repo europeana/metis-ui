@@ -56,8 +56,8 @@ export class OngoingExecutionsComponent {
   /* copy the execution information to the clipboard
   /* emit contentCopied event
   */
-  copyInformation(type: string, id1?: string, id2?: string): void {
-    copyExecutionAndTaskId(type, id1 ?? '', id2 ?? '');
+  copyInformation(type: string, id1?: string, id2?: string, id3?: string): void {
+    copyExecutionAndTaskId(type, id1 ?? '', id2 ?? '', id3 ?? '');
     this.contentCopied.emit();
   }
 }
