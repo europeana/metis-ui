@@ -24,6 +24,7 @@ export class LastExecutionComponent {
   datasetId = input.required<string>();
   lastExecutionData = input<WorkflowExecution | undefined>(undefined);
   setReportMsg = output<ReportRequest | undefined>();
+  contentCopied = output<void>();
 
   report = signal<Report | undefined>(undefined);
 

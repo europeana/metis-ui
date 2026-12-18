@@ -67,10 +67,14 @@ describe('OngoingExecutionsComponent', () => {
 
   it('should copy information and update the state signal', () => {
     vi.spyOn(navigator.clipboard, 'writeText');
+    vi.spyOn(component.contentCopied, 'emit');
     component.copyInformation('plugin', '1', '2');
-    fixture.detectChanges();
-    expect(component.contentCopied()).toBe(true);
+    expect(component.contentCopied.emit).toHaveBeenCalled();
     expect(navigator.clipboard.writeText).toHaveBeenCalled();
+
+    component.copyInformation('plugin', '1', '2', '3');
+    expect(component.contentCopied.emit).toHaveBeenCalledTimes(2);
+    expect(navigator.clipboard.writeText).toHaveBeenCalledTimes(2);
   });
 
   it('should cancel a workflow', () => {

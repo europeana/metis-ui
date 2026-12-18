@@ -54,22 +54,20 @@ describe('ActionbarComponent', () => {
     expect(component.startWorkflow.emit).toHaveBeenCalledTimes(1);
   });
 
-  it('should assign the execution data', () => {
-    vi.spyOn(component, 'assignExecutionData');
-
+  it('should compute default values when execution data is missing or empty', () => {
     fixture.componentRef.setInput('lastExecutionData', undefined);
-    component.ngOnChanges({ lastExecutionData: { currentValue: undefined } as any });
     fixture.detectChanges();
-    expect(component.assignExecutionData).not.toHaveBeenCalled();
+    expect(component.currentPlugin()).toBeUndefined();
+    expect(component.totalInDataset()).toBe(0);
+    expect(component.now()).toBeUndefined();
 
     const mockExec = { metisPlugins: [{}] } as any;
     fixture.componentRef.setInput('lastExecutionData', mockExec);
-    component.ngOnChanges({ lastExecutionData: { currentValue: mockExec } as any });
     fixture.detectChanges();
 
-    expect(component.assignExecutionData).toHaveBeenCalled();
-    expect(component.totalInDataset).toBeFalsy();
-    expect(component.now).toBeFalsy();
+    expect(component.currentPlugin()).toBeDefined();
+    expect(component.totalInDataset()).toBe(0);
+    expect(component.now()).toBeUndefined();
   });
 
   it('should update fields based on the last execution', () => {
@@ -94,12 +92,50 @@ describe('ActionbarComponent', () => {
     } as any;
 
     fixture.componentRef.setInput('lastExecutionData', mockExec);
-    component.ngOnChanges({ lastExecutionData: { currentValue: mockExec } as any });
     fixture.detectChanges();
 
-    expect(component.currentPluginName).toBe('VALIDATION');
-    expect(component.totalErrors).toBe(3);
-    expect(component.workflowPercentage).toBe(20);
+    expect(component.currentPluginName()).toBe('VALIDATION');
+    expect(component.totalErrors()).toBe(3);
+    expect(component.workflowPercentage()).toBe(20);
+  });
+
+  it('should compute now() and currentStatus() for finished and failed completed workflows', () => {
+    // Completed & FINISHED -> uses finishedDate and workflowStatus
+    fixture.componentRef.setInput('lastExecutionData', {
+      workflowStatus: WorkflowStatus.FINISHED,
+      finishedDate: '2026-10-01',
+      updatedDate: '2026-10-02',
+      metisPlugins: [{ pluginStatus: 'FINISHED', updatedDate: '2026-09-30' }]
+    } as any);
+    fixture.detectChanges();
+
+    expect(component.isCompleted()).toBe(true);
+    expect(component.currentStatus()).toBe(WorkflowStatus.FINISHED);
+    expect(component.now()).toBe('2026-10-01');
+
+    // Completed & FAILED -> uses updatedDate and workflowStatus
+    fixture.componentRef.setInput('lastExecutionData', {
+      workflowStatus: WorkflowStatus.FAILED,
+      finishedDate: '2026-10-01',
+      updatedDate: '2026-10-02',
+      metisPlugins: [{ pluginStatus: 'FAILED', updatedDate: '2026-09-30' }]
+    } as any);
+    fixture.detectChanges();
+
+    expect(component.isCompleted()).toBe(true);
+    expect(component.currentStatus()).toBe(WorkflowStatus.FAILED);
+    expect(component.now()).toBe('2026-10-02');
+  });
+
+  it('should fall back to startedDate when running plugin has no updatedDate', () => {
+    fixture.componentRef.setInput('lastExecutionData', {
+      workflowStatus: WorkflowStatus.RUNNING,
+      metisPlugins: [{ pluginStatus: 'RUNNING', startedDate: '2026-09-25' }]
+    } as any);
+    fixture.detectChanges();
+
+    expect(component.currentStatus()).toBe('RUNNING');
+    expect(component.now()).toBe('2026-09-25');
   });
 
   it('should cancel', (): void => {
@@ -109,7 +145,6 @@ describe('ActionbarComponent', () => {
     expect(workflows.promptCancelThisWorkflow).not.toHaveBeenCalled();
 
     fixture.componentRef.setInput('lastExecutionData', mockWorkflowExecutionResults.results[1]);
-
     fixture.detectChanges();
     expect(component.lastExecutionData()!.workflowStatus).toBe(WorkflowStatus.RUNNING);
 
@@ -124,7 +159,6 @@ describe('ActionbarComponent', () => {
 
   it('should run a workflow', (): void => {
     fixture.componentRef.setInput('lastExecutionData', mockWorkflowExecutionResults.results[4]);
-
     fixture.detectChanges();
     expect(component.lastExecutionData()!.workflowStatus).toBe(WorkflowStatus.FINISHED);
 
@@ -162,7 +196,6 @@ describe('ActionbarComponent', () => {
     } as any;
 
     fixture.componentRef.setInput('lastExecutionData', mockExec);
-    component.ngOnChanges({ lastExecutionData: { currentValue: mockExec } as any });
     fixture.detectChanges();
 
     const reportBtn = fixture.debugElement.query(By.css('.report-btn'));
@@ -175,8 +208,11 @@ describe('ActionbarComponent', () => {
 
   it('should copy information', (): void => {
     const clipboardSpy = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
+    const mockExec = { metisPlugins: [{}] } as any;
+    fixture.componentRef.setInput('lastExecutionData', mockExec);
+    fixture.detectChanges();
 
-    component.copyInformation('plugin', '1', '2');
+    component.copyInformation();
     fixture.detectChanges();
 
     expect(clipboardSpy).toHaveBeenCalled();

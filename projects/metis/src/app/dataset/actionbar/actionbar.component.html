@@ -1,14 +1,25 @@
 @let lastExecData = lastExecutionData();
-@if (lastExecData && !isStarting() && !isCancelling()) {
+@let starting = isStarting();
+@let cancelling = isCancelling();
+
+@if (starting) {
+  <div class="metis-dataset-info-block dataset-actionbar">
+    <div class="status status-new">{{ 'startingWorkflow' | translate }}</div>
+  </div>
+} @else if (cancelling) {
+  <div class="metis-dataset-info-block dataset-actionbar">
+    <div class="status status-new">{{ 'cancelling' | translate }}...</div>
+  </div>
+} @else if (lastExecData) {
   <div class="metis-dataset-info-block dataset-actionbar">
     <div class="status">
       <strong
-        class="uppercase tooltip"
+        class="uppercase tooltip copy"
         title="{{ 'doubleClickToCopy' | translate }}"
-        (dblclick)="copyInformation('plugin', currentEngineTaskId || '', currentPlugin!.id)"
-        >{{ currentPluginName! | renameWorkflow }}</strong
+        (dblclick)="copyInformation()"
+        >{{ currentPluginName()! | renameWorkflow }}</strong
       >
-      @switch (currentStatus) {
+      @switch (currentStatus()) {
         @case (PluginStatus.CANCELLED) {
           <ng-container i18n="pluginStatus@@pluginStatusCancelled">
             Cancelled by
@@ -39,47 +50,46 @@
         }
         @default {
           <!-- CLEANING, PENDING, RUNNING, FINISHED, FAILED -->
-          {{ currentStatus || '' | titlecase }}
+          {{ currentStatus() || '' | titlecase }}
         }
       }
     </div>
+
     <!-- show progress bar -->
     <div class="progress">
-      @if (!isCompleted) {
+      @if (!isCompleted()) {
         <div class="progress-status">
-          <span class="progress-statusnumbers"
-            >{{ totalProcessed }}
-
-            @if (totalErrors) {
-              <span class="errors">({{ totalErrors }})</span>
+          <span class="progress-statusnumbers">
+            {{ totalProcessed() }}
+            @if (totalErrors()) {
+              <span class="errors">({{ totalErrors() }})</span>
             }
-            / {{ totalInDataset >= 0 ? totalInDataset : ('unknown' | translate) }}</span
-          >
-          <span class="progress-percentage"
-            >{{
-              workflowPercentage >= 0
-                ? (workflowPercentage | number: '1.0-0')
+            / {{ totalInDataset() >= 0 ? totalInDataset() : ('unknown' | translate) }}
+          </span>
+          <span class="progress-percentage">
+            {{
+              workflowPercentage() >= 0
+                ? (workflowPercentage() | number: '1.0-0')
                 : ('unknown' | translate)
-            }}%</span
-          >
+            }}%
+          </span>
         </div>
-      }
-      @if (!isCompleted) {
         <div class="progressbar">
           <div
             class="progressbar-done"
-            [style.width.%]="workflowPercentage >= 0 ? workflowPercentage : 0"
+            [style.width.%]="workflowPercentage() >= 0 ? workflowPercentage() : 0"
           ></div>
         </div>
       }
     </div>
+
     <!-- show date and time -->
     <div class="datetime">
-      <span class="date">{{ now | date: 'dd/MM/yyyy' }}</span>
-      @if (now) {
+      <span class="date">{{ now() | date: 'dd/MM/yyyy' }}</span>
+      @if (now()) {
         <span class="datedivider">-</span>
       }
-      <span class="time">{{ now | date: 'HH:mm' }}</span>
+      <span class="time">{{ now() | date: 'HH:mm' }}</span>
     </div>
 
     <!-- show started by -->
@@ -108,7 +118,7 @@
             >
           </li>
         }
-        @if (hasReport && currentEngineTaskId && currentTopology) {
+        @if (hasReport() && currentEngineTaskId() && currentTopology()) {
           <li class="nav-ctrl">
             <a
               class="nav-btn report-btn svg-icon-report tooltip"
@@ -118,7 +128,7 @@
             >
           </li>
         }
-        @if (isCompleted) {
+        @if (isCompleted()) {
           <li class="nav-ctrl">
             <a class="nav-btn newaction-btn" (click)="beginWorkflow()">
               <span class="icon-workflow">{{ 'runWorkflow' | translate }}</span>
@@ -131,7 +141,7 @@
 }
 
 <!-- show run button unless cancelling -->
-@if (!lastExecutionData() && !isStarting() && !isCancelling()) {
+@if (!lastExecData && !starting && !cancelling) {
   <div class="metis-dataset-info-block dataset-actionbar">
     <div class="status status-new">{{ 'startWorkflow' | translate }}</div>
     <div class="spacer"></div>
@@ -142,8 +152,7 @@
             <a class="nav-btn newaction-btn" (click)="beginWorkflow()">
               <span>{{ 'runWorkflow' | translate }}</span>
             </a>
-          }
-          @if (!workflowData()) {
+          } @else {
             <a class="newaction-btn" routerLink="/dataset/workflow/{{ datasetId() }}">
               <span>{{ 'showWorkflow' | translate }}</span>
             </a>
@@ -151,15 +160,5 @@
         </li>
       </ul>
     </nav>
-  </div>
-}
-@if (isStarting()) {
-  <div class="metis-dataset-info-block dataset-actionbar">
-    <div class="status status-new">{{ 'startingWorkflow' | translate }}</div>
-  </div>
-}
-@if (isCancelling()) {
-  <div class="metis-dataset-info-block dataset-actionbar">
-    <div class="status status-new">{{ 'cancelling' | translate }}...</div>
   </div>
 }

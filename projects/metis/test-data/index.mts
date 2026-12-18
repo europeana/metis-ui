@@ -815,5 +815,14 @@ new (class extends TestDataServer {
         return;
       }
     }
+
+    if (route === '/datasets') {
+      response.end(
+        JSON.stringify({
+          datasetId: '0'
+        })
+      );
+      return;
+    }
   };
 })();

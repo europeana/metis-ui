@@ -15,7 +15,7 @@ $width-orb: 3em;
 }
 
 .orb-status {
-  cursor: pointer;
+  cursor: copy;
   margin: 0;
 
   &.labelled.link_checking::after {
@@ -54,9 +54,6 @@ $width-orb: 3em;
 
 .table-grid-row-start {
   width: $width-orb;
-  .orb-status {
-    cursor: default;
-  }
 }
 
 .time:not(.br) {

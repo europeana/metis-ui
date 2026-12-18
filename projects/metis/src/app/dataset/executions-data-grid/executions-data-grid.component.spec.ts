@@ -188,17 +188,17 @@ describe('ExecutionsDataGridComponent', () => {
 
   it('should copy something to the clipboard', () => {
     vi.spyOn(navigator.clipboard, 'writeText');
+    vi.spyOn(component.contentCopied, 'emit');
     fixture.componentRef.setInput('plugin', basicPluginExecution);
     TestBed.flushEffects();
     fixture.detectChanges();
 
     component.copyInformation('1', '2');
-    expect(component.contentCopied()).toBeTruthy();
+    expect(component.contentCopied.emit).toHaveBeenCalled();
 
-    component.contentCopied.set(false);
     component.copyInformation('1');
-    expect(component.contentCopied()).toBeTruthy();
-    expect(navigator.clipboard.writeText).toHaveBeenCalled();
+    expect(component.contentCopied.emit).toHaveBeenCalledTimes(2);
+    expect(navigator.clipboard.writeText).toHaveBeenCalledTimes(2);
   });
 
   it('should go to the preview', () => {

@@ -30,7 +30,7 @@ import {
   WorkflowExecution
 } from '../_models';
 import { DatasetsService, DocumentTitleService, WorkflowService } from '../_services';
-import { TranslatePipe } from '../_translate';
+import { TranslatePipe, TranslateService } from '../_translate';
 import { NotificationComponent } from '../shared';
 
 import { WorkflowComponent, WorkflowHeaderComponent } from './workflow';
@@ -69,6 +69,8 @@ import { ReportSimpleComponent } from './reportsimple';
 export class DatasetComponent implements OnInit {
   private readonly datasets = inject(DatasetsService);
   private readonly workflows = inject(WorkflowService);
+  private readonly translate = inject(TranslateService);
+
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly documentTitleService = inject(DocumentTitleService);
@@ -147,6 +149,7 @@ export class DatasetComponent implements OnInit {
       }
     });
   }
+
   beginPolling(): void {
     const harvestPoller = createPoller({
       interval: environment.intervalStatusMedium,
@@ -207,6 +210,13 @@ export class DatasetComponent implements OnInit {
       // eslint-disable-next-line @typescript-eslint/no-empty-function
       unsubscribe: (): void => {}
     };
+  }
+
+  contentCopied(): void {
+    this.notification = successNotification(this.translate.instant('taskInfoCopied'), {
+      fadeTime: 2000,
+      sticky: true
+    });
   }
 
   /** setReportMsg

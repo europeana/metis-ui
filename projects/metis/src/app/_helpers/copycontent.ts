@@ -11,9 +11,9 @@ export function copyExecutionAndTaskId(type: string, id1: string, id2: string, i
     copyValue = `engineTaskId: ${id1}, id: ${id2}`;
   } else {
     copyValue = `id: ${id1}, engineDatasetId: ${id2}`;
-    if (id3) {
-      copyValue += `, engineBatchId: ${id3}`;
-    }
+  }
+  if (id3) {
+    copyValue += `, engineBatchId: ${id3}`;
   }
   navigator.clipboard.writeText(copyValue);
 }

@@ -1,7 +1,7 @@
 /** Component to display currently running executions
  */
 import { NgClass } from '@angular/common';
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { calcProgress, canCancelWorkflow, copyExecutionAndTaskId } from '../../_helpers';
@@ -22,10 +22,11 @@ export class OngoingExecutionsComponent {
   readonly runningExecutions = input<WorkflowExecution[]>([]);
   readonly selectedExecutionDsId = input<string | undefined>();
 
-  readonly contentCopied = signal(false);
   readonly cancelling = computed(() => this.translate.instant('cancelling'));
 
   readonly canCancelWorkflow = canCancelWorkflow;
+
+  contentCopied = output<void>();
 
   /** getPluginStatusClass
   /* convert the pluginStatus to a css class string
@@ -53,9 +54,10 @@ export class OngoingExecutionsComponent {
 
   /** copyInformation
   /* copy the execution information to the clipboard
+  /* emit contentCopied event
   */
-  copyInformation(type: string, id1?: string, id2?: string): void {
-    copyExecutionAndTaskId(type, id1 ?? '', id2 ?? '');
-    this.contentCopied.set(true);
+  copyInformation(type: string, id1?: string, id2?: string, id3?: string): void {
+    copyExecutionAndTaskId(type, id1 ?? '', id2 ?? '', id3 ?? '');
+    this.contentCopied.emit();
   }
 }

@@ -5,26 +5,39 @@ import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import Keycloak from 'keycloak-js';
 import { createPoller } from 'shared';
+import { NotificationComponent } from '../shared';
+
 import { environment } from '../../environments/environment';
-import { getCurrentPlugin, PluginExecution, WorkflowExecution } from '../_models';
+
+import { successNotification } from '../_helpers';
+import { getCurrentPlugin, Notification, PluginExecution, WorkflowExecution } from '../_models';
 import { DocumentTitleService, WorkflowService } from '../_services';
-import { TranslatePipe } from '../_translate';
+import { TranslatePipe, TranslateService } from '../_translate';
 import { ExecutionsGridComponent } from './executionsgrid';
 import { OngoingExecutionsComponent } from './ongoingexecutions';
 
 @Component({
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
-  imports: [OngoingExecutionsComponent, ExecutionsGridComponent, RouterLink, TranslatePipe]
+  imports: [
+    OngoingExecutionsComponent,
+    NotificationComponent,
+    ExecutionsGridComponent,
+    RouterLink,
+    TranslatePipe
+  ]
 })
 export class DashboardComponent implements OnInit {
   private readonly keycloak = inject(Keycloak);
   private readonly workflows = inject(WorkflowService);
   private readonly documentTitleService = inject(DocumentTitleService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly translate = inject(TranslateService);
 
   userName = signal<string>('');
   runningExecutions: WorkflowExecution[];
+
+  notification = signal<Notification | undefined>(undefined);
 
   runningIsLoading = signal<boolean>(true);
   runningIsFirstLoading = signal<boolean>(true);
@@ -87,6 +100,19 @@ export class DashboardComponent implements OnInit {
         this.runningIsFirstLoading.set(false);
       }
     });
+  }
+
+  notificationClosed(): void {
+    this.notification.set(undefined);
+  }
+
+  notifyCopied(): void {
+    this.notification.set(
+      successNotification(this.translate.instant('taskInfoCopied'), {
+        fadeTime: 2000,
+        sticky: true
+      })
+    );
   }
 
   /** setSelectedExecutionDsId
