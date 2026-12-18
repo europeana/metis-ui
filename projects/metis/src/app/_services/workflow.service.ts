@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { EventEmitter, inject, Injectable } from '@angular/core';
 import { forkJoin, Observable, of } from 'rxjs';
-import { map, shareReplay, switchMap, take, tap } from 'rxjs/operators';
+import { catchError, map, shareReplay, switchMap, take, tap } from 'rxjs/operators';
 import { apiSettings } from '../../environments/apisettings';
 import {
   CancellationRequest,
@@ -335,18 +335,40 @@ export class WorkflowService {
     );
   }
 
-  getReportsForExecution(workflowExecution: WorkflowExecution): void {
-    workflowExecution.metisPlugins.forEach((pluginExecution) => {
+  getReportsForExecution(workflowExecution: WorkflowExecution): Observable<WorkflowExecution> {
+    const plugins = workflowExecution.metisPlugins ?? [];
+
+    if (plugins.length === 0) {
+      return of(workflowExecution);
+    }
+
+    const checks$ = plugins.map((pluginExecution) => {
       const { engineTaskId, topologyName } = pluginExecution;
 
-      if (engineTaskId && topologyName) {
-        this.getCachedHasErrors(engineTaskId, topologyName, isPluginCompleted(pluginExecution))
-          .pipe(take(1))
-          .subscribe((hasErrors) => {
-            pluginExecution.hasReport = hasErrors;
-          });
+      if (!engineTaskId || !topologyName) {
+        return of(pluginExecution);
       }
+
+      return this.getCachedHasErrors(
+        engineTaskId,
+        topologyName,
+        isPluginCompleted(pluginExecution)
+      ).pipe(
+        take(1),
+        map((hasErrors) => ({
+          ...pluginExecution,
+          hasReport: hasErrors
+        })),
+        catchError(() => of(pluginExecution))
+      );
     });
+
+    return forkJoin(checks$).pipe(
+      map((updatedPlugins) => ({
+        ...workflowExecution,
+        metisPlugins: updatedPlugins
+      }))
+    );
   }
 
   // cancel the running execution for a datasetid

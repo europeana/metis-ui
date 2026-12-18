@@ -692,7 +692,9 @@ export class MockWorkflowService {
 
   promptCancelThisWorkflow(): void {}
 
-  getReportsForExecution(): void {}
+  getReportsForExecution(workflowExecution: WorkflowExecution): Observable<WorkflowExecution> {
+    return of(workflowExecution);
+  }
 
   getWorkflowSamples(): Observable<XmlSample[]> {
     if (this.errorMode) {
