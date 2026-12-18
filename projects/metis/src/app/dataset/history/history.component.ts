@@ -9,7 +9,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs/operators';
+import { forkJoin, of } from 'rxjs';
+import { map, switchMap } from 'rxjs/operators';
 
 import { copyExecutionAndTaskId, httpErrorNotification, successNotification } from '../../_helpers';
 import {
@@ -84,28 +85,38 @@ export class HistoryComponent {
    * - manages the historical workflow executions fetching stream asynchronously
    * - in reaction to requestTrigger properties
    */
-  private readonly historyResource = rxResource<
-    { results: WorkflowExecution[]; more: boolean; maxResultCountReached?: boolean },
-    { id: string; page: number; completionKey: string }
-  >({
-    params: () => this.requestTrigger(),
-    stream: (ctx) =>
-      this.workflows.getCompletedDatasetExecutionsUptoPage(ctx.params.id, ctx.params.page).pipe(
-        map((response) => {
-          if (!response?.results) {
-            return response;
-          }
+   private readonly historyResource = rxResource<
+     { results: WorkflowExecution[]; more: boolean; maxResultCountReached?: boolean },
+     { id: string; page: number; completionKey: string }
+   >({
+     params: () => this.requestTrigger(),
+     stream: (ctx) =>
+       this.workflows.getCompletedDatasetExecutionsUptoPage(ctx.params.id, ctx.params.page).pipe(
+         switchMap((response) => {
+           if (!response?.results?.length) {
+             return of(response);
+           }
 
-          response.results.forEach((execution: WorkflowExecution) => {
-            this.workflows.getReportsForExecution(execution);
-            if (execution.metisPlugins) {
-              execution.metisPlugins = [...execution.metisPlugins].reverse();
-            }
-          });
-          return response;
-        })
-      )
-  });
+           const enrichedExecutions$ = response.results.map((execution: WorkflowExecution) =>
+             this.workflows.getReportsForExecution(execution).pipe(
+               map((execWithReports) => ({
+                 ...execWithReports,
+                 metisPlugins: execWithReports.metisPlugins
+                   ? [...execWithReports.metisPlugins].reverse()
+                   : execWithReports.metisPlugins,
+               }))
+             )
+           );
+
+           return forkJoin(enrichedExecutions$).pipe(
+             map((results) => ({
+               ...response,
+               results,
+             }))
+           );
+         })
+       ),
+   });
 
   // Protect value reads from throwing when the resource encounters an error state
   allExecutions = computed<WorkflowExecution[]>(() => {

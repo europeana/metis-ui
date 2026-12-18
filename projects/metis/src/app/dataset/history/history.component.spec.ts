@@ -11,6 +11,7 @@ import {
   mockWorkflowExecution,
   mockWorkflowExecutionResults
 } from '../../_mocked';
+import { WorkflowExecution } from '../../_models';
 import { WorkflowService } from '../../_services';
 import { RenameWorkflowPipe, TranslatePipe, TranslateService } from '../../_translate';
 import { PreviewComponent } from '../preview';
@@ -49,7 +50,7 @@ describe('HistoryComponent', () => {
           maxResultCountReached: false
         }).pipe(delay(1));
       },
-      getReportsForExecution: () => {}
+      getReportsForExecution: (execution: WorkflowExecution) => of(execution)
     };
 
     await TestBed.configureTestingModule({
@@ -191,6 +192,25 @@ describe('HistoryComponent', () => {
       component.goToPreview({ baseFilter: { executionId: 'test-exec-id' } } as any);
       expect(router.navigate).toHaveBeenCalledWith(['/dataset/preview/test-dataset-id']);
       expect(component.setPreviewFilters.emit).toHaveBeenCalled();
+    });
+
+    it('should enrich executions with report availability and reverse plugin order', async () => {
+      const workflowService = TestBed.inject(WorkflowService);
+      vi.spyOn(workflowService, 'getReportsForExecution').mockImplementation((exec) =>
+        of({
+          ...exec,
+          metisPlugins: exec.metisPlugins?.map((p) => ({ ...p, hasReport: true }))
+        })
+      );
+
+      fixture.detectChanges();
+      vi.advanceTimersByTime(1);
+      await Promise.resolve();
+      fixture.detectChanges();
+
+      const executions = component.allExecutions();
+      expect(executions.length).toBeGreaterThan(0);
+      expect(executions[0].metisPlugins?.[0]?.hasReport).toBe(true);
     });
   });
 

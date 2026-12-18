@@ -445,16 +445,30 @@ describe('WorkflowService', () => {
     const execution: WorkflowExecution = JSON.parse(
       JSON.stringify(mockWorkflowExecutionResults.results[4])
     );
-    expect(execution.metisPlugins[0].hasReport).toBe(undefined);
-    service.getReportsForExecution(execution);
+    expect(execution.metisPlugins[0].hasReport).toBeUndefined();
+
+    let updatedExecution: WorkflowExecution | undefined;
+    service.getReportsForExecution(execution).subscribe((res) => {
+      updatedExecution = res;
+    });
+
     expectRequest('GET', '/orchestrator/proxies/normalization/task/123/report/exists').flush(
       mockReportAvailability
     );
-    expect(execution.metisPlugins[0].hasReport).toBe(true);
+    expect(updatedExecution?.metisPlugins[0].hasReport).toBe(true);
 
-    execution.metisPlugins[0].engineTaskId = undefined;
-    service.getReportsForExecution(execution);
-    expect(execution.metisPlugins[0].hasReport).toBe(true);
+    // When engineTaskId is missing, it should return the plugin unchanged without making an HTTP request
+    const executionWithoutTaskId: WorkflowExecution = {
+      ...updatedExecution!,
+      metisPlugins: [{ ...updatedExecution!.metisPlugins[0], engineTaskId: undefined }]
+    };
+
+    let resultWithoutTaskId: WorkflowExecution | undefined;
+    service.getReportsForExecution(executionWithoutTaskId).subscribe((res) => {
+      resultWithoutTaskId = res;
+    });
+
+    expect(resultWithoutTaskId?.metisPlugins[0].hasReport).toBe(true);
   });
 
   it('should cancel a workflow (DELETE)', () => {
