@@ -311,11 +311,20 @@ export class DatasetComponent implements OnInit {
    */
   processLastExecutionData(loadedExecution: WorkflowExecution): void {
     const execution = structuredClone(loadedExecution);
-    this.workflows.getReportsForExecution(execution);
     this.lastExecutionData.set(execution);
+
     if (this.isStarting() && !isWorkflowCompleted(execution)) {
       this.isStarting.set(false);
     }
+
+    this.workflows
+      .getReportsForExecution(execution)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((executionWithReports) => {
+        if (this.lastExecutionData() === execution) {
+          this.lastExecutionData.set(executionWithReports);
+        }
+      });
   }
 
   /** startWorkflow
