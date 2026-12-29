@@ -72,8 +72,8 @@ describe('FilterOpsComponent', () => {
   });
 
   it('manages single parameters', () => {
-    const indexFieldDateFrom = 13;
-    const indexFieldDateTo = 14;
+    const indexFieldDateFrom = 14;
+    const indexFieldDateTo = 15;
     const testEl1 = fixture.debugElement.query(
       By.css(`app-filter-option:nth-of-type(${indexFieldDateFrom}) a`)
     );

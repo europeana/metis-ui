@@ -9,6 +9,7 @@ const workflowNames: { [key: string]: string } = {
   DEPUBLISH: 'Depublish',
   ENRICHMENT: 'Enrich',
   HARVEST: 'Import',
+  DATASET_ADMINISTRATION: 'Administration',
   HTTP_HARVEST: 'Import HTTP',
   LINK_CHECKING: 'Check Links',
   MEDIA_PROCESS: 'Process Media',

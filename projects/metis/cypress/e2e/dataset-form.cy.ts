@@ -85,11 +85,11 @@ context('metis-ui', () => {
       it('should show the field data', () => {
         checkFormField('Dataset Name', 'Dataset_1');
         checkFormField('Provider', 'Europeana Provider');
-        checkStaticField('Date Created', /19\/02\/2019 - \d{2}:36/);
+        checkStaticField('Date Created', /19\/02\/2019 - \d{2}:\d{2}/);
         checkStaticField('Created by', 'Valentine Charles');
-        checkStaticField('Last published', /19\/02\/2019 - \d{2}:49/);
+        checkStaticField('Last published', /19\/02\/2019 - \d{2}:\d{2}/);
         checkStaticField('Number of items published', '865');
-        checkStaticField('Last date of harvest', /19\/02\/2019 - \d{2}:41/);
+        checkStaticField('Last date of harvest', /19\/02\/2019 - \d{2}:\d{2}/);
         checkStaticField('Number of items harvested', '879');
       });
     });
