@@ -25,7 +25,8 @@ context('metis-ui', () => {
       cy.get(selectorHistoryGridDesktop).eq(3).contains('Validate (EDM internal)');
       cy.get(selectorHistoryGridDesktop).eq(4).contains('Transform');
       cy.get(selectorHistoryGridDesktop).eq(5).contains('Validate (EDM external)');
-      cy.get(selectorHistoryGridDesktop).eq(6).contains('Import OAI-PMH');
+      cy.get(selectorHistoryGridDesktop).eq(6).contains('Administration');
+      cy.get(selectorHistoryGridDesktop).eq(7).contains('Import OAI-PMH');
     });
 
     it('should show the user who cancelled an execution', () => {

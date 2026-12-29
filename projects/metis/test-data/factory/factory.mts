@@ -416,7 +416,7 @@ datasetXs = ((): Array<DatasetX> => {
           }
         },
         metisPluginsMetadata: fullSequenceTypesHTTP
-          .slice(0, 5)
+          .slice(0, 6)
           .concat(PluginType.LINK_CHECKING)
           .map((type: PluginType) => {
             return generatePluginMetadata(type);
@@ -435,6 +435,7 @@ datasetXs = ((): Array<DatasetX> => {
         },
         metisPluginsMetadata: [
           generatePluginMetadata(PluginType.HTTP_HARVEST),
+          generatePluginMetadata(PluginType.DATASET_ADMINISTRATION),
           generatePluginMetadata(PluginType.VALIDATION_EXTERNAL),
           generatePluginMetadata(PluginType.TRANSFORMATION),
           generatePluginMetadata(PluginType.VALIDATION_INTERNAL),
@@ -452,7 +453,7 @@ datasetXs = ((): Array<DatasetX> => {
           },
           successDepublishRecords: 200
         },
-        metisPluginsMetadata: fullSequenceTypesOAIPMH.slice(0, 7).map((type: PluginType) => {
+        metisPluginsMetadata: fullSequenceTypesOAIPMH.slice(0, 8).map((type: PluginType) => {
           return generatePluginMetadata(type);
         })
       }

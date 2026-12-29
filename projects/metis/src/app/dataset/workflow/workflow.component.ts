@@ -69,6 +69,7 @@ export class WorkflowComponent implements OnInit {
     ParameterFieldName.incrementalHarvest,
     ParameterFieldName.performSampling,
     'pluginHARVEST',
+    'pluginDATASET_ADMINISTRATION',
     'pluginTRANSFORMATION',
     'pluginVALIDATION_EXTERNAL',
     'pluginENRICHMENT',

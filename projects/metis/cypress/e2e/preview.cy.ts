@@ -18,7 +18,7 @@ context('metis-ui', () => {
 
   const selContent = '.dropdown-content';
   const selFirstItem = 'li:first-child a';
-  const selSecondItem = 'li:nth-child(2) a';
+  const selThirdItem = 'li:nth-child(3) a';
 
   const selMenuCompareItems = `${selMenuCompare} ${selContent}`;
   const selMenuDateItems = `${selMenuDate} ${selContent}`;
@@ -26,7 +26,7 @@ context('metis-ui', () => {
 
   const selMenuCompareFirstItem = `${selMenuCompare} ${selFirstItem}`;
   const selMenuDateFirstItem = `${selMenuDateItems} ${selFirstItem}`;
-  const selMenuPluginSecondItem = `${selMenuPluginItems} ${selSecondItem}`;
+  const selMenuPluginSecondItem = `${selMenuPluginItems} ${selThirdItem}`;
 
   const selEditorSearchContent = `${selEditorSearch} .view-sample-editor`;
   const selEditorSearchError = `${selEditorSearch} .error`;
@@ -245,7 +245,7 @@ context('metis-ui', () => {
       cy.get(selBtnSearch).click(force);
       cy.contains(selEditorSearchContent, 'VALIDATION_EXTERNAL').should('exist');
       cy.get(selMenuPlugin + ' a').click(force);
-      cy.get(`${selMenuPluginItems} li:nth-child(3) a`).click(force);
+      cy.get(`${selMenuPluginItems} li:nth-child(4) a`).click(force);
       cy.contains(selEditorSearchContent, 'TRANSFORMATION').should('exist');
     });
 

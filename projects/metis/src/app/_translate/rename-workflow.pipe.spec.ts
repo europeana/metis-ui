@@ -5,6 +5,7 @@ describe('rename workflow pipe', () => {
     const pipe = new RenameWorkflowPipe();
     expect(pipe.transform('DEPUBLISH')).toBe('Depublish');
     expect(pipe.transform('ENRICHMENT')).toBe('Enrich');
+    expect(pipe.transform('DATASET_ADMINISTRATION')).toBe('Administration');
     expect(pipe.transform('VALIDATION_EXTERNAL')).toBe('Validate (EDM external)');
   });
 });

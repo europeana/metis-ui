@@ -105,6 +105,9 @@ $orb-size-small-half: 0.75em;
     &.media_process:after {
       content: 'M';
     }
+    &.dataset_administration:after {
+      content: 'Ad';
+    }
     &.validation_external:after {
       content: 'Ve';
     }

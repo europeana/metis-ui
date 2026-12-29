@@ -17,7 +17,7 @@ context('metis-ui', () => {
     });
 
     const expectedId = '0';
-    const lastPublished = /19\/02\/2019\s*-\s*\d{2}:49/;
+    const lastPublished = /19\/02\/2019\s*-\s*\d{2}:\d{2}/;
 
     it('should show the search form', () => {
       cy.get('.search-form').should('have.length', 1);
@@ -28,7 +28,7 @@ context('metis-ui', () => {
     });
 
     it('should show the throttle level', () => {
-      cy.get('.last-execution').contains(`Weak Throttle`).should('exist');
+      cy.get('.last-execution').contains(`Strong Throttle`).should('exist');
     });
 
     it('should show the dataset, general info, status, history and redirection ids', () => {
@@ -49,7 +49,7 @@ context('metis-ui', () => {
       cy.get('.dataset-actionbar .started-by').as('startedBy');
       cy.get('@startedBy').contains('Valentine Charles');
 
-      cy.get('.table-grid.last-execution .table-grid-row-start').should('have.length', 11);
+      cy.get('.table-grid.last-execution .table-grid-row-start').should('have.length', 12);
       getHistoryRow(0).contains('Check Links');
       getHistoryRow(1).contains('Depublish');
       getHistoryRow(2).contains('Publish');
