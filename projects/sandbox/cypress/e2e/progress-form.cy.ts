@@ -32,7 +32,7 @@ context('Sandbox', () => {
     const selCountryLang = '[data-e2e="country-language"]';
     const selCreationDate = '[data-e2e="creation-date"]';
 
-    const totalNumberOfSteps = 9;
+    const totalNumberOfSteps = 10;
 
     const datasetIdSuccess = '100';
     const urlDatasetSuccess = `/dataset/${datasetIdSuccess}`;
@@ -121,7 +121,7 @@ context('Sandbox', () => {
     it('should show the progress duplicates', () => {
       const selDuplicates = '.duplicates';
       cy.get(selDuplicates).should('not.exist');
-      fillProgressForm('36');
+      fillProgressForm('37');
       cy.get(selDuplicates).should('exist');
       cy.get(selDuplicates).click();
       cy.get(selectorModalDisplay).should('have.length', 1);

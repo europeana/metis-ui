@@ -16,6 +16,7 @@ const stepStatusNames: ReadonlyMap<StepStatus, string> = new Map([
   [StepStatus.HARVEST_HTTP, 'Harvest (http)'],
   [StepStatus.HARVEST_OAI, 'Harvest (oai-pmh)'],
   [StepStatus.HARVEST_FILE, 'Harvest (file)'],
+  [StepStatus.DATASET_ADMINISTRATION, 'Dataset Administration'],
   [StepStatus.VALIDATE_EXTERNAL, 'Validation (external)'],
   [StepStatus.VALIDATE_INTERNAL, 'Validation (internal)'],
   [StepStatus.TRANSFORM_INTERNAL, 'Transformation'],
